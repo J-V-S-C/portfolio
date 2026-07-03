@@ -7,7 +7,7 @@ export const Projects = () => {
       video: '/media/youcourse.mp4',
       title: 'Youcourse - Fullstack Application',
       description: 'YouCourse is a full-stack online learning platform developed as a software engineering project to apply Domain-Driven Design (DDD), Clean Architecture, and scalable backend design. It features secure authentication and authorization, course management, AWS-powered video delivery, automated testing, and CI workflows, emphasizing maintainability, modularity, and clean software architecture.',
-      link: 'https://github.com/J-V-S-C/mindbox-frontend',
+      link: 'https://github.com/J-V-S-C/youcourse-api',
       tecs: [
         'TypeScript',
         'Node.js',
