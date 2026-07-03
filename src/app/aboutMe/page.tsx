@@ -7,45 +7,101 @@ import { Header } from '@/components/layout/header/page';
 import { Footer } from '@/components/layout/footer/page';
 
 const textBlocks = [
-  'I am a Software Engineer and Full-Stack Developer focused on building scalable and maintainable systems using TypeScript and Golang.',
-  'My stack includes **Node.js**, **Express**, **Nest.js**, **React**, and **Next.js**, with **PostgreSQL**, **MySQL**, and **Firebase** for data persistence.',
-  'I apply **SOLID**, **Clean Code**, **TDD**, **DDD**, and **Clean Architecture** to structure applications with clear boundaries and long-term maintainability.',
-  'I work across **frontend** and **backend**, designing REST APIs, modeling domains, and implementing consistent testing strategies.',
-  'Continuous learning is part of my routine, and I focus on delivering practical solutions that solve real problems with clarity and efficiency.',
-];
+  'I am a Software Engineering student and Full-Stack Developer focused on backend development, software architecture, and building maintainable systems.',
+  'Rather than only implementing features, I enjoy understanding the problem, modeling the domain, and designing solutions that remain clear and easy to evolve.',
+  'My work combines TypeScript, Node.js, NestJS, React, Next.js, PostgreSQL, and Go with engineering practices such as domain-driven design, clean architecture, automated testing, and technical documentation.',
+  'I learn by building complete applications, using each project to deepen my understanding of architecture, product development, and modern software engineering.',
+  'I value curiosity, continuous learning, and collaboration, always aiming to deliver software that is both practical and well-engineered.',
+]
 
 const formatText = (text: string) => {
   return text
-    .replace(/\*\*(.*?)\*\*/g, '<span class="text-primary font-bold">$1</span>') // Bold padrão
-    .replace(/React/g, '<span class="text-blue-500 font-bold">React</span>')
+    .replace(/\*\*(.*?)\*\*/g, '<span class="text-primary font-bold">$1</span>')
+
+    // Languages
     .replace(
-      /Next\.js/g,
-      '<span class="text-purple-500 font-bold">Next.js</span>',
+      /\bTypeScript\b/g,
+      '<span class="text-blue-500 font-semibold">TypeScript</span>',
     )
     .replace(
-      /Tailwind/g,
-      '<span class="text-cyan-500 font-bold">Tailwind</span>',
+      /\bGo\b/g,
+      '<span class="text-cyan-500 font-semibold">Go</span>',
     )
+
+    // Backend
     .replace(
       /Node\.js/g,
-      '<span class="text-green-500 font-bold">Node.js</span>',
+      '<span class="text-green-500 font-semibold">Node.js</span>',
     )
     .replace(
-      /Express/g,
-      '<span class="text-green-600 font-bold">Express</span>',
+      /NestJS/g,
+      '<span class="text-red-500 font-semibold">NestJS</span>',
     )
+
+    // Frontend
+    .replace(
+      /React/g,
+      '<span class="text-sky-500 font-semibold">React</span>',
+    )
+    .replace(
+      /Next\.js/g,
+      '<span class="text-purple-500 font-semibold">Next.js</span>',
+    )
+
+    // Database
     .replace(
       /PostgreSQL/g,
-      '<span class="text-yellow-500 font-bold">PostgreSQL</span>',
+      '<span class="text-yellow-500 font-semibold">PostgreSQL</span>',
+    )
+
+    // Engineering
+    .replace(
+      /Software Engineering/g,
+      '<span class="text-primary font-bold">Software Engineering</span>',
     )
     .replace(
-      /Clean Code/g,
-      '<span class="text-red-500 font-bold">Clean Code</span>',
+      /software architecture/gi,
+      '<span class="text-orange-500 font-bold">Software Architecture</span>',
     )
-    .replace(/SOLID/g, '<span class="text-orange-500 font-bold">SOLID</span>')
     .replace(
-      /scalable architecture/g,
-      '<span class="text-indigo-500 font-bold">scalable architecture</span>',
+      /backend development/gi,
+      '<span class="text-emerald-500 font-bold">Backend Development</span>',
+    )
+    .replace(
+      /Domain-Driven Design/g,
+      '<span class="text-indigo-500 font-bold">Domain-Driven Design</span>',
+    )
+    .replace(
+      /Clean Architecture/g,
+      '<span class="text-pink-500 font-bold">Clean Architecture</span>',
+    )
+    .replace(
+      /automated testing/g,
+      '<span class="text-red-500 font-bold">Automated Testing</span>',
+    )
+    .replace(
+      /technical documentation/g,
+      '<span class="text-amber-500 font-bold">Technical Documentation</span>',
+    )
+    .replace(
+      /product development/gi,
+      '<span class="text-teal-500 font-bold">Product Development</span>',
+    )
+    .replace(
+      /domain/gi,
+      '<span class="text-violet-500 font-semibold">domain</span>',
+    )
+    .replace(
+      /maintainable systems/gi,
+      '<span class="text-primary font-bold">maintainable systems</span>',
+    )
+    .replace(
+      /continuous learning/gi,
+      '<span class="text-green-500 font-bold">continuous learning</span>',
+    )
+    .replace(
+      /well-engineered/gi,
+      '<span class="text-primary font-bold">well-engineered</span>',
     );
 };
 
@@ -108,9 +164,9 @@ export default function AboutMe() {
             animate={{ opacity: finished ? 1 : 0 }}
             transition={{ duration: 1.5 }}
           >
-            <p className="text-lg font-semibold">📍 Santa Maria, Brazil</p>
+            <p className="text-lg font-semibold">Santa Maria, Brazil</p>
             <p>
-              📩 Email:{' '}
+              Email:{' '}
               <a
                 href="mailto:joaovictorcortabitart@gmail.com"
                 className="text-primary hover:underline"
@@ -119,7 +175,7 @@ export default function AboutMe() {
               </a>
             </p>
             <p>
-              🔗 GitHub:{' '}
+              GitHub:{' '}
               <a
                 href="https://github.com/J-V-S-C"
                 target="_blank"
@@ -130,7 +186,7 @@ export default function AboutMe() {
               </a>
             </p>
             <p>
-              💼 LinkedIn:{' '}
+              LinkedIn:{' '}
               <a
                 href="https://www.linkedin.com/in/jo%C3%A3o-cortabitart-0183062b2/"
                 target="_blank"

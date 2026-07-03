@@ -4,10 +4,29 @@ import { ArrowRightIcon } from 'lucide-react';
 export const Projects = () => {
   const projects = [
     {
+      video: '/media/youcourse.mp4',
+      title: 'Youcourse - Fullstack Application',
+      description: 'YouCourse is a full-stack online learning platform developed as a software engineering project to apply Domain-Driven Design (DDD), Clean Architecture, and scalable backend design. It features secure authentication and authorization, course management, AWS-powered video delivery, automated testing, and CI workflows, emphasizing maintainability, modularity, and clean software architecture.',
+      link: 'https://github.com/J-V-S-C/mindbox-frontend',
+      tecs: [
+        'TypeScript',
+        'Node.js',
+        'NestJS(Express.js)',
+        'Vitest',
+        'Swagger',
+        'Next.js 16 (React.js)',
+        'PostgreSQL (Prisma ORM)',
+        'Tailwind CSS 4',
+        'AWS(EC2, S3, CloudFront)',
+        'Docker & Docker Compose',
+        'GitHub Actions (CI/CD)',
+        'Caddy Server',
+      ],
+    },
+    {
       video: '/media/mindbox.mp4',
       title: 'MindBox - Fullstack Application',
-      description:
-        'A high-performance fullstack platform designed to organize technical learning through hierarchical roadmaps and knowledge expiration tracking. Features a Go/GraphQL backend with a memory footprint < 20MB and a type-safe Next.js 16 frontend. Implements secure session management via httpOnly cookies and automated CI/CD pipelines.',
+      description: 'MindBox is a full-stack study management platform developed to explore Go, GraphQL, and modern software architecture. The project enables users to organize roadmaps, categories, and recurring learning tasks while demonstrating backend API development, Next.js integration, automated workflows, and maintainable full-stack application design.',
       link: 'https://github.com/J-V-S-C/mindbox-frontend',
       tecs: [
         'Go',
@@ -53,24 +72,7 @@ export const Projects = () => {
       link: 'https://github.com/J-V-S-C/flashcards-go',
       tecs: ['Golang', 'Swagger', 'Clean archtecture', 'RESTful API'],
     },
-    {
-      video: '/media/',
-      title: 'Forum API (Video preview coming)',
-      description:
-        'RESTful forum API built with NestJS and TypeScript using DDD and Clean Architecture. Supports students, questions, and answers. Authentication via JWT (RSA256). Prisma + PostgreSQL for persistence. Tested with Vitest covering business rules and auth flows.',
-      link: 'https://github.com/J-V-S-C/nest-clean-forum',
-      tecs: [
-        'TypeScript',
-        'Nest.js',
-        'Prisma',
-        'PostgreSQL',
-        'Vitest',
-        'JWT (RSA256)',
-        'DDD',
-        'Clean Architecture',
-        'Swagger',
-      ],
-    },
+
   ];
 
   return (
