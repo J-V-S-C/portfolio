@@ -8,7 +8,7 @@ export const Footer = () => {
         <nav className="flex flex-wrap justify-center gap-6">
           {[
             { href: '/', label: 'HOME' },
-            { href: '/aboutMe', label: 'ABOUT ME' },
+            // { href: '/aboutMe', label: 'ABOUT ME' },
             { href: '/resume', label: 'RESUME' },
           ].map((link) => (
             <Link

@@ -1,3 +1,4 @@
+/*
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -13,97 +14,6 @@ const textBlocks = [
   'I learn by building complete applications, using each project to deepen my understanding of architecture, product development, and modern software engineering.',
   'I value curiosity, continuous learning, and collaboration, always aiming to deliver software that is both practical and well-engineered.',
 ]
-
-const formatText = (text: string) => {
-  return text
-    .replace(/\*\*(.*?)\*\*/g, '<span class="text-primary font-bold">$1</span>')
-
-    // Languages
-    .replace(
-      /\bTypeScript\b/g,
-      '<span class="text-blue-500 font-semibold">TypeScript</span>',
-    )
-    .replace(
-      /\bGo\b/g,
-      '<span class="text-cyan-500 font-semibold">Go</span>',
-    )
-
-    // Backend
-    .replace(
-      /Node\.js/g,
-      '<span class="text-green-500 font-semibold">Node.js</span>',
-    )
-    .replace(
-      /NestJS/g,
-      '<span class="text-red-500 font-semibold">NestJS</span>',
-    )
-
-    // Frontend
-    .replace(
-      /React/g,
-      '<span class="text-sky-500 font-semibold">React</span>',
-    )
-    .replace(
-      /Next\.js/g,
-      '<span class="text-purple-500 font-semibold">Next.js</span>',
-    )
-
-    // Database
-    .replace(
-      /PostgreSQL/g,
-      '<span class="text-yellow-500 font-semibold">PostgreSQL</span>',
-    )
-
-    // Engineering
-    .replace(
-      /Software Engineering/g,
-      '<span class="text-primary font-bold">Software Engineering</span>',
-    )
-    .replace(
-      /software architecture/gi,
-      '<span class="text-orange-500 font-bold">Software Architecture</span>',
-    )
-    .replace(
-      /backend development/gi,
-      '<span class="text-emerald-500 font-bold">Backend Development</span>',
-    )
-    .replace(
-      /Domain-Driven Design/g,
-      '<span class="text-indigo-500 font-bold">Domain-Driven Design</span>',
-    )
-    .replace(
-      /Clean Architecture/g,
-      '<span class="text-pink-500 font-bold">Clean Architecture</span>',
-    )
-    .replace(
-      /automated testing/g,
-      '<span class="text-red-500 font-bold">Automated Testing</span>',
-    )
-    .replace(
-      /technical documentation/g,
-      '<span class="text-amber-500 font-bold">Technical Documentation</span>',
-    )
-    .replace(
-      /product development/gi,
-      '<span class="text-teal-500 font-bold">Product Development</span>',
-    )
-    .replace(
-      /domain/gi,
-      '<span class="text-violet-500 font-semibold">domain</span>',
-    )
-    .replace(
-      /maintainable systems/gi,
-      '<span class="text-primary font-bold">maintainable systems</span>',
-    )
-    .replace(
-      /continuous learning/gi,
-      '<span class="text-green-500 font-bold">continuous learning</span>',
-    )
-    .replace(
-      /well-engineered/gi,
-      '<span class="text-primary font-bold">well-engineered</span>',
-    );
-};
 
 export default function AboutMe() {
   const [displayText, setDisplayText] = useState('');
@@ -203,3 +113,4 @@ export default function AboutMe() {
     </DarkModeProvider>
   );
 }
+*/
