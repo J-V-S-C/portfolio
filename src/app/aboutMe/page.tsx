@@ -1,3 +1,9 @@
+export default function AboutMe() {
+  return (
+    <p>About me is archived</p>
+  )
+}
+
 /*
 'use client';
 
