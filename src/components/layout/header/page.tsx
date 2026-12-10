@@ -1,46 +1,184 @@
 'use client';
-import { ThemeTroggleButton } from '@/components/shared/ThemeTroggleButton';
-import Link from 'next/link';
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
 
-export const Header = () => {
-  const [isOpen, setIsOpen] = useState(false);
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Menu, X } from 'lucide-react';
+import { getPortfolioContent } from '@/content/portfolio';
+import { useLocale } from '@/components/providers/LocaleProvider';
+
+export function Header() {
+  const pathname = usePathname();
+  const { locale, setLocale } = useLocale();
+  const content = getPortfolioContent(locale);
+  const { nav } = content.ui;
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="bg-gray-100 dark:bg-black flex flex-col md:flex-row justify-between items-center px-4 md:px-12 lg:px-48 py-6 shadow-lg">
-      <div className="w-full flex justify-between items-center md:hidden">
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="text-text dark:text-text-dark focus:outline-none"
+    <header className="sticky top-0 z-40 h-[72px] border-b border-hairline bg-alabaster">
+      <div className="mx-auto flex h-full max-w-editorial items-center justify-between px-5 sm:px-8">
+        <Link
+          href="/"
+          className="font-display text-[22px] font-medium tracking-[-0.02em] text-charcoal hover:text-forest transition-colors"
         >
-          {isOpen ? <X size={32} /> : <Menu size={32} />}
-        </button>
-        <ThemeTroggleButton classname="flex align-middle items-center" />
-      </div>
+          {content.profile.name}
+        </Link>
 
-      <nav
-        className={`${isOpen ? 'flex' : 'hidden'
-          } md:flex flex-col md:flex-row gap-4 items-center mt-4 md:mt-0`}
-      >
-        {[
-          { href: '/', label: 'HOME' },
-          //{ href: '/aboutMe', label: 'ABOUT ME' },
-          { href: '/resume', label: 'RESUME' },
-        ].map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="text-text bg-gray-100 dark:text-text-dark dark:bg-black px-4 py-2 border border-text dark:border-text-dark rounded-lg transition duration-300 hover:bg-black hover:text-text-dark dark:hover:bg-white dark:hover:text-text font-[900] text-lg w-full text-center md:w-auto"
+        {/* Quiet 4-link desktop navigation + subtle EN | PT toggle */}
+        <div className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary navigation" className="flex items-center gap-7 text-sm">
+            <Link
+              href={pathname === '/' ? '#work' : '/projects'}
+              className={`transition-colors ${
+                pathname.startsWith('/projects')
+                  ? 'text-forest font-medium'
+                  : 'text-muted hover:text-charcoal'
+              }`}
+            >
+              {nav.work}
+            </Link>
+            <Link
+              href="/about"
+              className={`transition-colors ${
+                pathname === '/about'
+                  ? 'text-forest font-medium'
+                  : 'text-muted hover:text-charcoal'
+              }`}
+            >
+              {nav.about}
+            </Link>
+            <a
+              href={content.profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted hover:text-charcoal transition-colors"
+            >
+              {nav.resume}
+            </a>
+            <Link
+              href="/contact"
+              className={`transition-colors ${
+                pathname === '/contact'
+                  ? 'text-forest font-medium'
+                  : 'text-charcoal font-medium hover:text-forest'
+              }`}
+            >
+              {nav.contact}
+            </Link>
+          </nav>
+
+          <div
+            role="group"
+            aria-label={nav.languageLabel}
+            className="flex items-center gap-1.5 border-l border-hairline pl-5 font-metric text-xs"
           >
-            {link.label}
-          </Link>
-        ))}
-      </nav>
+            <button
+              type="button"
+              onClick={() => setLocale('en')}
+              aria-pressed={locale === 'en'}
+              className={`px-1 py-0.5 transition-colors ${
+                locale === 'en'
+                  ? 'text-forest font-medium'
+                  : 'text-muted hover:text-charcoal'
+              }`}
+            >
+              EN
+            </button>
+            <span aria-hidden="true" className="text-hairline-active">
+              |
+            </span>
+            <button
+              type="button"
+              onClick={() => setLocale('pt')}
+              aria-pressed={locale === 'pt'}
+              className={`px-1 py-0.5 transition-colors ${
+                locale === 'pt'
+                  ? 'text-forest font-medium'
+                  : 'text-muted hover:text-charcoal'
+              }`}
+            >
+              PT
+            </button>
+          </div>
+        </div>
 
-      <div className="hidden md:flex">
-        <ThemeTroggleButton classname="flex align-middle items-center" />
+        {/* Mobile Controls: Compact EN | PT + Menu Button */}
+        <div className="flex md:hidden items-center gap-3">
+          <div
+            role="group"
+            aria-label={nav.languageLabel}
+            className="flex items-center gap-1 font-metric text-xs"
+          >
+            <button
+              type="button"
+              onClick={() => setLocale('en')}
+              aria-pressed={locale === 'en'}
+              className={`px-1 py-0.5 ${locale === 'en' ? 'text-forest font-medium' : 'text-muted'}`}
+            >
+              EN
+            </button>
+            <span aria-hidden="true" className="text-hairline-active">
+              |
+            </span>
+            <button
+              type="button"
+              onClick={() => setLocale('pt')}
+              aria-pressed={locale === 'pt'}
+              className={`px-1 py-0.5 ${locale === 'pt' ? 'text-forest font-medium' : 'text-muted'}`}
+            >
+              PT
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? nav.closeMenu : nav.openMenu}
+            className="inline-flex h-10 w-10 items-center justify-center border border-hairline bg-paper text-charcoal rounded-sharp"
+          >
+            {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
-    </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden border-b border-hairline bg-alabaster px-5 py-5">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-3 text-base">
+            <Link
+              href={pathname === '/' ? '#work' : '/projects'}
+              onClick={() => setMobileOpen(false)}
+              className="py-1.5 text-charcoal hover:text-forest"
+            >
+              {nav.work}
+            </Link>
+            <Link
+              href="/about"
+              onClick={() => setMobileOpen(false)}
+              className="py-1.5 text-charcoal hover:text-forest"
+            >
+              {nav.about}
+            </Link>
+            <a
+              href={content.profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="py-1.5 text-charcoal hover:text-forest"
+            >
+              {nav.resume} (PDF)
+            </a>
+            <Link
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="py-1.5 font-medium text-forest"
+            >
+              {nav.contact}
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
   );
-};
+}

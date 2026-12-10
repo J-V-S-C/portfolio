@@ -1,69 +1,111 @@
-import { Github, Linkedin, MessageCircle, Mail } from 'lucide-react';
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { getPortfolioContent } from '@/content/portfolio';
+import { useLocale } from '@/components/providers/LocaleProvider';
 
-export const Footer = () => {
+export function Footer() {
+  const { locale } = useLocale();
+  const content = getPortfolioContent(locale);
+  const { footer, nav } = content.ui;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(content.profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${content.profile.email}`;
+    }
+  };
+
   return (
-    <footer className="bg-gray-200 dark:bg-black text-text dark:text-text-dark py-12 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
-        <nav className="flex flex-wrap justify-center gap-6">
-          {[
-            { href: '/', label: 'HOME' },
-            // { href: '/aboutMe', label: 'ABOUT ME' },
-            { href: '/resume', label: 'RESUME' },
-          ].map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-lg font-semibold transition duration-300 hover:text-blue-500 dark:hover:text-blue-400 hover:underline"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+    <footer className="border-t border-hairline bg-alabaster">
+      <div className="mx-auto max-w-editorial px-5 sm:px-8 py-16 sm:py-20">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-lg">
+            <h2 className="font-display text-[clamp(2rem,3.6vw,2.85rem)] font-medium leading-[1.1] tracking-[-0.02em] text-charcoal">
+              {footer.heading}
+            </h2>
+            <p className="mt-3 mb-0 text-base text-muted">{footer.lead}</p>
+          </div>
 
-        <div className="flex gap-6 relative">
-          {[
-            {
-              href: 'https://github.com/J-V-S-C',
-              icon: <Github size={28} />,
-              label: 'GitHub',
-            },
-            {
-              href: 'https://www.linkedin.com/in/jo%C3%A3o-cortabitart-0183062b2/',
-              icon: <Linkedin size={28} />,
-              label: 'LinkedIn',
-            },
-            {
-              href: 'https://wa.me/5555991747273',
-              icon: <MessageCircle size={28} />,
-              label: 'WhatsApp',
-            },
-            {
-              href: 'mailto:joaovictorcortabitart@gmail.com',
-              icon: <Mail size={28} />,
-              label: 'Email',
-            },
-          ].map((social, index) => (
-            <a
-              key={index}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative group transition-transform duration-300 hover:scale-110 hover:text-blue-500 dark:hover:text-blue-400"
-            >
-              {social.icon}
-              <span className="absolute -top-9 left-1/2 transform -translate-x-1/2 text-xs bg-gray-800 text-white px-3 py-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                {social.label}
-              </span>
-            </a>
-          ))}
+          <div className="flex flex-col items-start md:items-end gap-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${content.profile.email}`}
+                className="inline-flex items-center gap-2 border border-hairline bg-paper px-4 py-2.5 text-sm font-medium text-charcoal hover:border-hairline-active transition-colors rounded-sharp"
+              >
+                {content.profile.email}
+              </a>
+              <button
+                type="button"
+                onClick={() => void handleCopy()}
+                className="inline-flex h-[42px] items-center gap-2 bg-forest px-4 text-sm font-medium text-alabaster hover:bg-forest-hover transition-colors rounded-sharp"
+              >
+                {copied ? (
+                  <>
+                    <Check size={15} aria-hidden="true" />
+                    {footer.copied}
+                  </>
+                ) : (
+                  <>
+                    <Copy size={15} aria-hidden="true" />
+                    {footer.copyEmail}
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 text-sm text-muted">
+              <a
+                href={content.profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-forest transition-colors"
+              >
+                LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={content.profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-forest transition-colors"
+              >
+                GitHub <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={content.profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-forest transition-colors"
+              >
+                {footer.downloadResume} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-gray-400 text-center">
-          © {new Date().getFullYear()} {"João Victor Sant'Ana Cortabitart"}. All
-          rights reserved.
-        </p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p className="m-0">
+            © 2026 {content.profile.name} · {content.profile.location}
+          </p>
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+            <Link href="/projects" className="hover:text-charcoal transition-colors">
+              {nav.work}
+            </Link>
+            <Link href="/about" className="hover:text-charcoal transition-colors">
+              {nav.about}
+            </Link>
+            <Link href="/contact" className="hover:text-charcoal transition-colors">
+              {nav.contact}
+            </Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );
-};
+}
