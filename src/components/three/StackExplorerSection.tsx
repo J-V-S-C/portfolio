@@ -18,54 +18,93 @@ function StackFallbackSvg({
   activeLayer: StackLayerId;
   onSelect: (layer: StackLayerId) => void;
 }) {
-  const layers: {
+  const tiers: {
     id: StackLayerId;
+    code: string;
     label: string;
     y: number;
-    w: number;
-    topFill: string;
-    leftFill: string;
-    rightFill: string;
   }[] = [
-    { id: 'cloud', label: '04 CLOUD', y: 248, w: 112, topFill: '#2E2D29', leftFill: '#1E1D1A', rightFill: '#252420' },
-    { id: 'data-ai', label: '03 DATA & AI', y: 196, w: 100, topFill: '#413F39', leftFill: '#2A2824', rightFill: '#34322D' },
-    { id: 'backend', label: '02 BACKEND', y: 144, w: 88, topFill: '#1E4C3D', leftFill: '#123127', rightFill: '#163A2E' },
-    { id: 'frontend', label: '01 FRONTEND', y: 94, w: 76, topFill: '#B89E70', leftFill: '#8C744A', rightFill: '#A2875A' },
+    { id: 'frontend', code: '01', label: 'FRONTEND UI', y: 72 },
+    { id: 'backend', code: '02', label: 'API & WORKERS', y: 140 },
+    { id: 'data-ai', code: '03', label: 'DATA & AI CORE', y: 208 },
+    { id: 'cloud', code: '04', label: 'CLOUD & CONTAINERS', y: 276 },
   ];
 
   return (
     <svg
       viewBox="0 0 440 360"
       role="img"
-      aria-label="Interactive architectural stack diagram"
+      aria-label="Interactive software architecture maquette diagram"
       className="h-full w-full block"
     >
-      <ellipse cx="220" cy="296" rx="116" ry="26" fill="#DDD6C9" />
-      {layers.map((layer) => {
-        const active = layer.id === activeLayer;
-        const shiftX = active ? 16 : 0;
-        const h = layer.w * 0.32;
+      {/* Subtle architectural blueprint baseline */}
+      <line x1="90" y1="316" x2="350" y2="316" stroke="#DDD8CE" strokeWidth="1" />
+      <line x1="156" y1="74" x2="156" y2="286" stroke="#D2CCC0" strokeWidth="1" strokeDasharray="3 3" />
+      <line x1="284" y1="74" x2="284" y2="286" stroke="#D2CCC0" strokeWidth="1" strokeDasharray="3 3" />
+
+      {tiers.map((tier) => {
+        const active = tier.id === activeLayer;
+        const shiftX = active ? 10 : 0;
+        const deckFill = active ? '#163A2E' : '#F4F1EA';
+        const deckSide = active ? '#102B22' : '#E6E1D6';
+        const stroke = active ? '#163A2E' : '#8E897F';
+        const detailFill = active ? '#F7F5F0' : '#FFFFFF';
+
         return (
           <g
-            key={layer.id}
-            transform={`translate(${220 + shiftX}, ${layer.y})`}
-            onClick={() => onSelect(layer.id)}
+            key={tier.id}
+            transform={`translate(${220 + shiftX}, ${tier.y})`}
+            onClick={() => onSelect(tier.id)}
             style={{ cursor: 'pointer', transition: 'transform 200ms ease' }}
           >
+            {/* Isometric architectural deck */}
             <polygon
-              points={`0,${-h} ${layer.w},0 0,${h} ${-layer.w},0`}
-              fill={layer.topFill}
-              stroke={active ? '#163A2E' : '#F7F5F0'}
-              strokeWidth={active ? 1.8 : 0.6}
+              points="0,-24 98,0 0,24 -98,0"
+              fill={deckFill}
+              stroke={stroke}
+              strokeWidth={active ? 1.4 : 1}
             />
-            <polygon
-              points={`${-layer.w},0 0,${h} 0,${h + 15} ${-layer.w},15`}
-              fill={layer.leftFill}
-            />
-            <polygon
-              points={`${layer.w},0 0,${h} 0,${h + 15} ${layer.w},15`}
-              fill={layer.rightFill}
-            />
+            <polygon points="-98,0 0,24 0,32 -98,8" fill={deckSide} stroke={stroke} strokeWidth="0.8" />
+            <polygon points="98,0 0,24 0,32 98,8" fill={deckSide} stroke={stroke} strokeWidth="0.8" />
+
+            {/* Domain-specific miniature silhouette */}
+            {tier.id === 'frontend' && (
+              <>
+                <polygon points="-36,-3 18,-16 42,-10 -12,3" fill={detailFill} stroke={stroke} strokeWidth="0.8" />
+                <polygon points="-50,4 -20,-3 -4,1 -34,8" fill={detailFill} stroke={stroke} strokeWidth="0.8" />
+              </>
+            )}
+            {tier.id === 'backend' && (
+              <>
+                <circle cx="0" cy="-2" r="10" fill={detailFill} stroke={stroke} strokeWidth="0.9" />
+                <rect x="-46" y="-6" width="20" height="7" fill={detailFill} stroke={stroke} strokeWidth="0.8" />
+                <rect x="26" y="-6" width="20" height="7" fill={detailFill} stroke={stroke} strokeWidth="0.8" />
+              </>
+            )}
+            {tier.id === 'data-ai' && (
+              <>
+                <ellipse cx="-26" cy="-4" rx="13" ry="6" fill={detailFill} stroke={stroke} strokeWidth="0.9" />
+                <polygon points="28,-13 39,-2 28,9 17,-2" fill={detailFill} stroke={stroke} strokeWidth="0.9" />
+              </>
+            )}
+            {tier.id === 'cloud' && (
+              <>
+                <rect x="-44" y="-7" width="18" height="10" fill={detailFill} stroke={stroke} strokeWidth="0.8" />
+                <rect x="-9" y="-7" width="18" height="10" fill={detailFill} stroke={stroke} strokeWidth="0.8" />
+                <rect x="26" y="-7" width="18" height="10" fill={detailFill} stroke={stroke} strokeWidth="0.8" />
+              </>
+            )}
+
+            <text
+              x="114"
+              y="4"
+              fill={active ? '#163A2E' : '#59564E'}
+              fontSize="9.5"
+              fontFamily="monospace"
+              fontWeight={active ? 600 : 400}
+            >
+              {tier.code} {tier.label}
+            </text>
           </g>
         );
       })}
@@ -131,9 +170,9 @@ export function StackExplorerSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left 5 Columns: Interactive 3D Daylight Architectural Stack */}
+          {/* Left 5 Columns: Porcelain & Forest Architectural System Maquette */}
           <figure className="m-0 lg:col-span-5">
-            <div className="relative h-[320px] sm:h-[360px] lg:h-[390px] w-full overflow-hidden border border-hairline bg-plinth rounded-sharp">
+            <div className="relative h-[340px] sm:h-[370px] lg:h-[400px] w-full overflow-hidden border border-hairline bg-paper rounded-sharp">
               {!showWebgl ? (
                 <StackFallbackSvg activeLayer={activeLayer} onSelect={setActiveLayer} />
               ) : (
@@ -151,6 +190,12 @@ export function StackExplorerSection() {
                   />
                 </>
               )}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 left-3.5 border border-hairline bg-alabaster/90 px-2.5 py-1 font-metric text-[11px] text-forest rounded-sharp"
+              >
+                {activeSpec.code} · {activeSpec.shortLabel}
+              </div>
             </div>
             <figcaption className="mt-2.5 text-xs text-muted">
               {showWebgl ? stackExplorer.hint3d : stackExplorer.hintStatic}
@@ -159,7 +204,6 @@ export function StackExplorerSection() {
 
           {/* Right 7 Columns: Synchronized Layer Selector & Proof Panel */}
           <div className="lg:col-span-7 space-y-5">
-            {/* 4 Clean Selectable Layer Tabs */}
             <div
               role="tablist"
               aria-label={stackExplorer.selectLayerAria}
@@ -195,7 +239,6 @@ export function StackExplorerSection() {
               })}
             </div>
 
-            {/* Active Layer Detail Plate */}
             <div role="tabpanel" className="border border-hairline bg-paper p-6 sm:p-7 rounded-sharp">
               <div className="flex items-baseline gap-2.5">
                 <span className="font-metric text-xs text-forest">{activeSpec.code}</span>
@@ -208,7 +251,6 @@ export function StackExplorerSection() {
                 {activeSpec.summary}
               </p>
 
-              {/* Core Technologies */}
               <div className="mt-6 pt-5 border-t border-hairline">
                 <span className="block text-xs font-medium text-muted">
                   {stackExplorer.coreTechLabel}
@@ -225,7 +267,6 @@ export function StackExplorerSection() {
                 </div>
               </div>
 
-              {/* Applied In — Real Project Proof Links */}
               <div className="mt-6 pt-5 border-t border-hairline">
                 <span className="block text-xs font-medium text-muted">
                   {stackExplorer.appliedInLabel}

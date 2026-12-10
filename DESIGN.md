@@ -30,9 +30,14 @@
      - Visual-first 2×2 editorial grid for `MasterMe`, `YouCourse`, `Clinical Simulator`, and `MindBox` leading with broad market hiring keywords and #1 ranked product screenshots.
      - Compact 2-column **"Backend & Mobile Systems"** strip beneath for `NERSEC Access Controller (UFSM)` and `CtGrana`.
   4. **Functional 3D Interactive Stack & Systems Explorer (`#stack`):**
-     - Dedicated 2-column section below Selected Work (`5 cols` 3D Daylight Stack / `7 cols` Interactive Layer & Proof Panel).
-     - Four clickable architectural slabs (`01 Frontend`, `02 Backend & APIs`, `03 Data & Applied AI`, `04 Cloud & DevOps`) using Three.js Raycaster picking, smooth hover/selection elevation, drag-to-orbit, zero toolbar clutter, and an immediate clickable SVG fallback when WebGL is unavailable or `prefers-reduced-motion: reduce` is active.
-     - Right panel syncs bidirectionally with the 3D slabs, showing layer explanation, scannable core technologies, and clickable proof links to every verified project using that layer.
+     - Dedicated 2-column section below Selected Work (`5 cols` Porcelain & Forest Architectural System Maquette / `7 cols` Interactive Layer & Proof Panel).
+     - Four domain-specific 3D architectural tiers carved in matte warm porcelain (`#F4F1EA` / `#E6E1D6`) with hairline charcoal linework (`#8E897F`) illuminating in Sovereign Deep Forest (`#163A2E`) with porcelain sub-elements (`#F7F5F0`) when active:
+       - `01 Frontend`: Suspended multi-panel UI viewport deck (header bar, sidebar, content canvas, cards).
+       - `02 Backend & APIs`: Central octagonal API routing hub flanked by parallel worker/queue channels.
+       - `03 Data & Applied AI`: Stacked relational storage cylinders + cache drum bridged to a faceted rotating AI reasoning octahedron.
+       - `04 Cloud & DevOps`: Grounded 3×2 modular container & edge delivery grid over a fine blueprint coordinate plane.
+     - Connected by 4 slender vertical signal conduits carrying calm deep-forest data pulses, with full Three.js Raycaster picking, drag-to-orbit, zero toolbar clutter, and an immediate matching clickable SVG fallback when WebGL is unavailable or `prefers-reduced-motion: reduce` is active.
+     - Right panel syncs bidirectionally with the 3D tiers, showing layer explanation, scannable core technologies, and clickable proof links to every verified project using that layer.
   5. **Experience & Education (`bg-[#EFECE4]/60 border-y`):** 2-column editorial ledger (`UFSM — NERSEC`, `Spray Solutions`, `FIAP`, `CTISM / UFSM`).
   6. **Calm Closing Contact & Footer:** Refined serif invitation, one-click Copy Email (`joaovictorcortabitart@gmail.com`), LinkedIn / GitHub / Locale-matching Résumé PDF, and `© 2026 João Cortabitart`.
 - **Direct Résumé PDFs (No `/resume` Redirect Page):**
@@ -71,4 +76,5 @@
 - **NEVER** add `⌘K` search bars, `Executive/Architecture` switches, or 3D toolbar clutter.
 - **NEVER** use `<video>` tags—always use curated, importance-ranked screenshots or clean light blueprints.
 - **NEVER** include a `/resume` redirect page—link directly to the EN/PT PDF files.
+- **NEVER** use generic stacked brown/black rectangular boxes for 3D—every 3D structure must use domain-specific architectural geometry strictly harmonized with the alabaster, white, charcoal, and deep forest palette.
 - **NEVER** fabricate metrics, job titles, or technical claims in either language.
