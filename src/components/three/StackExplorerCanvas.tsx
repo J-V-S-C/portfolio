@@ -101,8 +101,15 @@ export default function StackExplorerCanvas({
     const height = container.clientHeight || 390;
 
     const camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 100);
-    camera.position.set(0, 1.55, 7.1);
-    camera.lookAt(0, -0.02, 0);
+    const applyCameraFraming = (w: number, h: number) => {
+      const aspect = w / h;
+      const isCompact = aspect < 1.15;
+      camera.aspect = aspect;
+      camera.position.set(0, isCompact ? 1.88 : 1.78, isCompact ? 8.85 : 8.45);
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+    };
+    applyCameraFraming(width, height);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
@@ -122,6 +129,7 @@ export default function StackExplorerCanvas({
     scene.add(hemi, keyLight, fillLight, rimLight);
 
     const maquette = new THREE.Group();
+    maquette.position.y = 0.2;
     scene.add(maquette);
 
     // Grounded architectural blueprint coordinate grid underneath the Cloud plinth
@@ -470,8 +478,7 @@ export default function StackExplorerCanvas({
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (!w || !h) return;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      applyCameraFraming(w, h);
       renderer.setSize(w, h);
     });
     resizeObserver.observe(container);
