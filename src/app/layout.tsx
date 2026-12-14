@@ -88,6 +88,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: '/' },
+  verification: {
+    google: '-TpiRY4hJX1ghoSYGNXKN1MBVhN-RR5gG0ndlfpyhOI',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
