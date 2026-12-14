@@ -89,7 +89,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   alternates: { canonical: '/' },
   verification: {
-    google: '-TpiRY4hJX1ghoSYGNXKN1MBVhN-RR5gG0ndlfpyhOI',
+    google: 'W9WJOGoQ8tIOntcKLZsRipHk5tZ57nI5EJ58dHULr3Y',
   },
 };
 
