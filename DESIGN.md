@@ -1,80 +1,68 @@
-# DESIGN.md — João Cortabitart Portfolio ("Quiet Sovereign")
+# DESIGN.md — João Cortabitart Portfolio ("Ochre & Ink Editorial")
 
-> **Status:** Locked after User Grill-Me Alignment  
-> **Direction:** Calm Light Architectural Editorial (Warm Alabaster · Deep Charcoal · Sovereign Forest)  
+> **Status:** Locked & Refined for Recruiter / Client Clarity and Mobile-First UX  
+> **Locked Direction:** `Warm Parchment & Ink` · `Dramatic Serif` · `Subtle Motion` · `Sharp 2px` · `Icon-Rich Visual Scannability`  
 > **Languages:** Automatic Brazilian Portuguese (`pt-BR`) & English (`en`) via Geo/Browser detection + quiet `EN | PT` header toggle  
-> **Core Principle:** Human presence upfront, broad market hiring clarity, functional interactive 3D architecture explorer, visual-first ranked product screenshots, and optional deep technical detail on demand.
+> **Core Principle:** Zero gimmick HUD clutter, natural frameless-mat portrait, mobile-first above-the-fold clarity, real tech brand icons, visual-first ranked product screenshots, and recruiter/client value copy aligned with `/home/joao/Career/`.
 
 ---
 
-## 1. Aesthetic Anchor & Tone
+## 1. Aesthetic Anchor & Positioning
 
-- **External Anchors:** Swiss private banking annual monographs (Lombard Odier / Pictet), Phaidon architectural editions, and gallery sculpture plinths under natural daylight.
-- **Voice:** Calm, direct, clear, and bilingual (`en` / `pt-BR`). No dark-mode hostility, no cockpit toolbars, no synthetic AI placeholders, no fabricated claims.
-- **3-Second Comprehension:** Recruiters and clients immediately see João's editorial portrait, full-stack & backend positioning, broad core stack (`Node.js · TypeScript · React · Next.js · PostgreSQL · Python · Docker · AWS · Applied AI`), measured outcomes (`20 min → 3 sec`, `30 min → 10 sec`, `100+ doors`), and real product screenshots.
+- **Voice & Audience:** Matches João's resume style (`/home/joao/Career/HTML/Joao-Cortabitart*.html` & `recruiter_manual.md`): answer *"What does he build?"*, *"What was the impact?"*, and *"How was it achieved?"* in plain, sharp language for both HR recruiters and business clients.
+- **No Niche Jargon on Top-Level Surfaces:** Lead with broad market hiring & client keywords (`Node.js`, `TypeScript`, `React`, `Next.js`, `PostgreSQL`, `Python`, `Docker`, `AWS`, `Applied AI`, queues & workers, automation). Keep low-level internals (`C++17`, `RFID`, `mTLS`, `WAL`) inside collapsible `<details>` sections on dedicated case studies.
+- **Spelling Standard:** Always use `Resume` (never `Résumé`) in English and `Currículo` in Portuguese.
 
 ---
 
-## 2. Information Architecture & Layout
+## 2. Information Architecture & Mobile-First Layout
 
-- **Max Width & Grid:** `max-w-[1140px]` centered container, 12-column Swiss grid, generous vertical rhythm (`py-16 lg:py-24`) and 40%+ breathing room.
-- **Single-Row Minimal Header (`72px`, sticky):**
-  - Left: `João Cortabitart` clean serif wordmark.
-  - Right: 4 quiet links (`Work / Projetos`, `About / Sobre`, `Résumé / Currículo` pointing directly to the locale-matching PDF, `Contact / Contato`) + a hairline-separated quiet `EN | PT` language toggle.
+- **Max Width & Grid:** `max-w-[1140px]` centered container, 12-column responsive grid, `0px` horizontal overflow across mobile (`390×844`) and desktop (`1440×900`).
+- **Single-Row Sticky Header (`68px` mobile / `72px` desktop):**
+  - Left: `João Cortabitart` dramatic serif wordmark.
+  - Right: 4 clean links (`Work / Projetos`, `About / Sobre`, `Resume / Currículo` linking directly to the locale-matching PDF, `Contact / Contato`) + `EN | PT` toggle.
 - **Homepage Flow:**
-  1. **Editorial Portrait Hero (7/5 Split):**
-     - Left (7 cols): Role & location line, `Cormorant Garamond` H1, clear 2-sentence lead naming core technologies naturally, quiet Core Stack strip, and 2 calm buttons (`Selected Work / Ver Projetos`, `Download Résumé / Baixar Currículo`).
-     - Right (5 cols): João's real editorial portrait (`/media/Joao-Cortabitart.jpg`) inside a `1px solid #DDD8CE` warm-stone mat (`bg-plinth p-3`, `aspect-[4/5]`, subtle warm-monochrome resting finish warming smoothly to natural color on hover).
-  2. **Quiet Impact Strip (`border-y`):** 3 open columns (`20 min → 3 sec`, `30 min → 10 sec`, `100+ doors / portas`)—zero card boxes.
-  3. **Selected Work (`#work`):**
-     - Visual-first 2×2 editorial grid for `MasterMe`, `YouCourse`, `Clinical Simulator`, and `MindBox` leading with broad market hiring keywords and #1 ranked product screenshots.
-     - Compact 2-column **"Backend & Mobile Systems"** strip beneath for `NERSEC Access Controller (UFSM)` and `CtGrana`.
-  4. **Functional 3D Interactive Stack & Systems Explorer (`#stack`):**
-     - Dedicated 2-column section below Selected Work (`5 cols` Porcelain & Forest Architectural System Maquette / `7 cols` Interactive Layer & Proof Panel).
-     - Four domain-specific 3D architectural tiers carved in matte warm porcelain (`#F4F1EA` / `#E6E1D6`) with hairline charcoal linework (`#8E897F`) illuminating in Sovereign Deep Forest (`#163A2E`) with porcelain sub-elements (`#F7F5F0`) when active:
-       - `01 Frontend`: Suspended multi-panel UI viewport deck (header bar, sidebar, content canvas, cards).
-       - `02 Backend & APIs`: Central octagonal API routing hub flanked by parallel worker/queue channels.
-       - `03 Data & Applied AI`: Stacked relational storage cylinders + cache drum bridged to a faceted rotating AI reasoning octahedron.
-       - `04 Cloud & DevOps`: Grounded 3×2 modular container & edge delivery grid over a fine blueprint coordinate plane.
-     - Connected by 4 slender vertical signal conduits carrying calm deep-forest data pulses, with full Three.js Raycaster picking, drag-to-orbit, zero toolbar clutter, and an immediate matching clickable SVG fallback when WebGL is unavailable or `prefers-reduced-motion: reduce` is active.
-     - Right panel syncs bidirectionally with the 3D tiers, showing layer explanation, scannable core technologies, and clickable proof links to every verified project using that layer.
-  5. **Experience & Education (`bg-[#EFECE4]/60 border-y`):** 2-column editorial ledger (`UFSM — NERSEC`, `Spray Solutions`, `FIAP`, `CTISM / UFSM`).
-  6. **Calm Closing Contact & Footer:** Refined serif invitation, one-click Copy Email (`joaovictorcortabitart@gmail.com`), LinkedIn / GitHub / Locale-matching Résumé PDF, and `© 2026 João Cortabitart`.
-- **Direct Résumé PDFs (No `/resume` Redirect Page):**
-  - English: `/resume/Joao-Cortabitart-Resume.pdf`
-  - Portuguese: `/resume/Joao-Cortabitart-Curriculo.pdf`
-- **Dedicated Case Studies (`/projects/[slug]`):**
-  - Interactive ranked **`ScreenshotGallery`** (18 curated screenshots across 5 visual projects, EN & PT-BR captions, zero `<video>` tags) or light-theme architectural SVG blueprints (`NERSEC`, `CtGrana`).
-  - Clean 2-column Problem & Solution, 3 Key Capabilities, and collapsible `<details>` technical architecture & engineering decisions.
+  1. **Mobile-First Editorial Hero:**
+     - Mobile (`< lg`): Compact 64×64 natural portrait paired inline with role & location right at the top—putting face, punchy headline, 1-sentence value prop, both CTAs, and tech-icon stack **above the fold** on phones.
+     - Desktop (`lg+`): 7/5 asymmetric split with clean natural `aspect-[4/5]` portrait (`border border-hairline bg-paper`, zero yellowish/custom colored mat behind the photo).
+     - **3 Icon-Led Measured Outcomes Cards:** `Zap` (`20 min → 3 sec`), `Clock` (`30 min → 10 sec`), and `Server` (`100+ devices`).
+  2. **Visual-First Selected Work (`#work`):**
+     - All 4 screenshot-backed products (`MasterMe`, `YouCourse`, `Clinical Simulator`, `MindBox`) visible immediately in a 2×2 responsive gallery with real `react-icons` brand icons on stack tags and screen counts.
+     - Compact 2-column **Backend & Mobile Systems** strip beneath (`Access Control Backend (UFSM)` + `CtGrana`) with `Server` / `Smartphone` icons and outcome-focused summaries.
+  3. **Interactive 3D Stack Explorer (`#stack`):**
+     - 2-column section (`5 cols` Porcelain, Ink & Ochre 3D Maquette / `7 cols` Icon-Led Layer & Project Proof Panel with real tech brand icons).
+  4. **Experience & Education:** Clean `Briefcase` and `GraduationCap` icon-led ledger matching João's verified resume entries.
+  5. **Closing Contact & Footer:** Dramatic serif CTA, one-click Copy Email, LinkedIn / GitHub / Resume PDF with brand icons.
 
 ---
 
-## 3. Strict Design Tokens (3 Chromatic Roles Only)
+## 3. Design Tokens (`Ochre & Ink` · `Dramatic Serif` · `Sharp 2px`)
 
 | Token | Hex | Role & Contrast |
 | :--- | :--- | :--- |
-| `--surface-canvas` | `#F7F5F0` | Warm alabaster primary page surface |
-| `--surface-card` | `#FFFFFF` | Crisp white product cards & screenshot frames |
-| `--surface-plinth` | `#EFECE4` | Soft warm stone portrait mat, 3D plinth & section tint |
-| `--border-hairline` | `#DDD8CE` | `1px solid` architectural dividers & borders |
-| `--border-active` | `#B8B1A3` | Subtle hover border delineation |
-| `--ink-primary` | `#161614` | Deep charcoal primary text (`16.4:1` on `#F7F5F0`) |
-| `--ink-secondary` | `#59564E` | Muted stone secondary copy (`6.7:1` on `#F7F5F0`) |
-| `--accent-forest` | `#163A2E` | Sovereign deep forest CTA fill & active links (`12.6:1` with `#F7F5F0` text) |
-| `--accent-forest-hover` | `#0F2A21` | Hover fill for primary buttons |
+| `--surface-canvas` (`alabaster`) | `#F6F1E6` | Warm drafting parchment primary page surface |
+| `--surface-card` (`paper`) | `#FDFAF3` | Crisp ivory paper cards, portrait frame & panels |
+| `--border-hairline` (`hairline`) | `#CDC2AC` | `1px solid` architectural dividers & borders |
+| `--border-active` (`hairline-active`) | `#84775E` | Hover border delineation |
+| `--ink-primary` (`charcoal`) | `#141311` | Graphic ink primary text & CTA fill (`16.7:1` on `#F6F1E6`) |
+| `--ink-secondary` (`muted`) | `#524C42` | Warm umber secondary copy (`7.4:1` on `#F6F1E6`) |
+| `--accent-ochre` (`ochre`) | `#9C7422` | Refined warm brass-ochre icons, labels & accents (sparingly) |
+| `--surface-plinth` (`plinth`) | `#E8CC80` | Subtle warm ochre accent for 3D active sub-components only (never behind portraits) |
+| `--radius-sharp` | `2px` | Sharp architectural corner radius across all UI surfaces |
 
-### Typography
-- **Display Serif:** `Cormorant Garamond` (self-hosted WOFF2 via `next/font/local`).
-- **Primary Body & UI Sans:** `Plus Jakarta Sans` (`next/font/google`).
-- **Accent Mono (Sparing Use Only):** `JetBrains Mono` (`next/font/google`, `tabular-nums`) for short indices, metrics, and dates.
+### Typography & Icons
+- **Display Serif:** `Cormorant Garamond` (self-hosted WOFF2, weight `600`, tracking `-0.035em`).
+- **Body & UI Sans:** `Plus Jakarta Sans`.
+- **Metrics & Dates Mono:** `JetBrains Mono` (`tabular-nums`).
+- **Icons:** `lucide-react` (UI actions, metrics, categories) + `react-icons/si` (recognizable tech & social brand icons).
 
 ---
 
 ## 4. Negative Rules (Permanent Anti-Patterns)
 
-- **NEVER** use dark-mode obsidian backgrounds, neon glows, gradients, `backdrop-blur`, soft drop shadows, or `rounded-full` badges.
-- **NEVER** add `⌘K` search bars, `Executive/Architecture` switches, or 3D toolbar clutter.
-- **NEVER** use `<video>` tags—always use curated, importance-ranked screenshots or clean light blueprints.
-- **NEVER** include a `/resume` redirect page—link directly to the EN/PT PDF files.
-- **NEVER** use generic stacked brown/black rectangular boxes for 3D—every 3D structure must use domain-specific architectural geometry strictly harmonized with the alabaster, white, charcoal, and deep forest palette.
-- **NEVER** fabricate metrics, job titles, or technical claims in either language.
+- **NEVER** add decorative HUD gimmicks (live clocks, blinking green dots, `OPEN FOR ENGINEERING ROLES`, `CH 01`, `VERIFIED`, `1/4 SYSTEMS`, `+` crosshairs).
+- **NEVER** place a custom yellow/colored mat behind João's portrait—keep the portrait clean and natural.
+- **NEVER** write `Résumé` with accents in English—always write `Resume`.
+- **NEVER** lead top-level recruiter/client surfaces with unhelpful niche jargon (`C++17`, `RFID`, `ESP`).
+- **NEVER** use `<video>` tags or a `/resume` redirect page.
+- **NEVER** fabricate metrics, job titles, or claims.

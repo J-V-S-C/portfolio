@@ -1,0 +1,33 @@
+# João Cortabitart
+
+> Full Stack Software Engineer in Porto Alegre, Brazil. Building web applications, non-blocking backends, and grounded AI systems with Node.js, TypeScript, React, Next.js, PostgreSQL, Python, and Docker.
+
+- Website: https://joaocortabitart.vercel.app
+- GitHub: https://github.com/J-V-S-C
+- LinkedIn: https://www.linkedin.com/in/joao-cortabitart
+- Email: joaovictorcortabitart@gmail.com
+- Resume (EN): https://joaocortabitart.vercel.app/resume/Joao-Cortabitart-Resume.pdf
+- Resume (PT): https://joaocortabitart.vercel.app/resume/Joao-Cortabitart-Curriculo.pdf
+
+## Verified Impact & Metrics
+- **GP Gestão RH (Dec 2026–Present, Full Stack Developer Intern — Focused on AI):** Built a multi-tenant B2B HR portal (Python, PostgreSQL, React, TypeScript) serving 3 enterprise groups across 200+ units (including a B3-listed company with R$ 16B+ revenue) with strict tenant isolation. Cut backend test suites by 80% (30 min to 6 min; client portal ~9 min to 20s via AI-assisted workflows, Docker & WSL2), eliminated N+1 SQL queries (99% reduction, ~10s to 40ms), added migration-safe deploy gates, and designed a ~US$ 4/mo cloud failover.
+- **UFSM (NERSEC) (Oct–Dec 2025, Backend Developer):** Engineered a multi-threaded non-blocking backend with async FIFO queues supporting 100+ devices over MQTT/TLS, prevented race conditions with prepared MySQL persistence, standardized multi-stage Docker onboarding (30 min to 10 sec), and built GitHub Actions unit-test CI pipelines.
+- **Spray Solutions (Jan–Mar 2025, Full Stack Developer Intern):** Automated contract generation in Python and Firebase (20 min to 3 sec per document), built bulk Excel catalog imports (<3 sec), and iterated on web/mobile UIs in Agile Scrum sprints around real user pain points.
+
+## Education
+- **FIAP:** B.S. in Software Engineering (2026–2029)
+- **CTISM / UFSM:** Technical Diploma in Web Development (2025)
+
+## Core Stack
+- **Frontend:** React, Next.js, TypeScript, React Native, Tailwind CSS
+- **Backend & APIs:** Node.js, NestJS, Express, Python, Go, REST, GraphQL, Queues & Workers
+- **Data & Applied AI:** PostgreSQL, MySQL, SQLite, Prisma, Google Gemini, Zod, Firebase
+- **Cloud & Quality:** Docker, AWS (S3, CloudFront, EC2), Cloudflare Workers, GitHub Actions, Vitest, Semgrep
+
+## Projects
+- [MasterMe](https://joaocortabitart.vercel.app/projects/masterme): Grounded AI learning workspace (Next.js, React, Node.js, PostgreSQL, AI, Docker)
+- [Commerce Copilot](https://joaocortabitart.vercel.app/projects/commerce-copilot): AI operations copilot for e-commerce (Node.js, TypeScript, Next.js, PostgreSQL, Gemini, Zod, Docker)
+- [YouCourse](https://joaocortabitart.vercel.app/projects/youcourse): Video course platform on AWS (Node.js, NestJS, Next.js, AWS, React, PostgreSQL, Docker)
+- [Clinical Simulator](https://joaocortabitart.vercel.app/projects/clinical-simulator): Medical education simulator for Hospital Moinhos de Vento (Next.js, React, Python, AI, Docker)
+- [Access Control Backend (UFSM)](https://joaocortabitart.vercel.app/projects/nersec-controller): Non-blocking queue/worker backend for 100+ devices (Queues & Workers, MySQL, Docker)
+- [CtGrana](https://joaocortabitart.vercel.app/projects/ctgrana): Offline-first mobile expense tracker (React Native, TypeScript, SQLite, Zod)

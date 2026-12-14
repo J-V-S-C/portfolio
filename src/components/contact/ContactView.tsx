@@ -68,7 +68,7 @@ export function ContactView() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between border border-hairline bg-paper px-4 py-3.5 text-sm font-medium text-charcoal hover:border-hairline-active hover:text-forest transition-colors rounded-sharp"
+                className="flex items-center justify-between border border-hairline bg-paper px-4 py-3.5 text-sm font-medium text-charcoal hover:border-hairline-active hover:text-forest hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-24px_rgba(20,19,17,0.65)] transition-[border-color,color,transform,box-shadow] duration-300 motion-reduce:hover:translate-y-0 motion-reduce:transition-none rounded-sharp"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
@@ -78,7 +78,7 @@ export function ContactView() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between border border-hairline bg-paper px-4 py-3.5 text-sm font-medium text-charcoal hover:border-hairline-active hover:text-forest transition-colors rounded-sharp"
+                className="flex items-center justify-between border border-hairline bg-paper px-4 py-3.5 text-sm font-medium text-charcoal hover:border-hairline-active hover:text-forest hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-24px_rgba(20,19,17,0.65)] transition-[border-color,color,transform,box-shadow] duration-300 motion-reduce:hover:translate-y-0 motion-reduce:transition-none rounded-sharp"
               >
                 <span>GitHub</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
@@ -88,7 +88,7 @@ export function ContactView() {
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between border border-hairline bg-paper px-4 py-3.5 text-sm font-medium text-charcoal hover:border-hairline-active hover:text-forest transition-colors rounded-sharp"
+                className="flex items-center justify-between border border-hairline bg-paper px-4 py-3.5 text-sm font-medium text-charcoal hover:border-hairline-active hover:text-forest hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-24px_rgba(20,19,17,0.65)] transition-[border-color,color,transform,box-shadow] duration-300 motion-reduce:hover:translate-y-0 motion-reduce:transition-none rounded-sharp"
               >
                 <span>{contact.downloadResume}</span>
                 <ArrowUpRight size={15} aria-hidden="true" />

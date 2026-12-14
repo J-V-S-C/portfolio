@@ -36,7 +36,13 @@ export type ProjectScreenshot = {
   caption: string;
 };
 
-export type BlueprintKind = 'nersec' | 'ctgrana';
+export type BlueprintKind = 'nersec' | 'ctgrana' | 'commerce-copilot';
+
+export type MethodPillar = {
+  id: 'framing' | 'spec' | 'ai' | 'gates';
+  title: string;
+  description: string;
+};
 
 export type Project = {
   slug: string;
@@ -66,6 +72,13 @@ export type ExperienceItem = {
   organization: string;
   role: string;
   summary: string;
+  highlights: string[];
+};
+
+export type CredentialItem = {
+  label: string;
+  href?: string;
+  external?: boolean;
 };
 
 export type PortfolioContent = {
@@ -102,6 +115,14 @@ export type PortfolioContent = {
     };
     impact: {
       ariaLabel: string;
+    };
+    method: {
+      eyebrow: string;
+      heading: string;
+      subtitle: string;
+      validatedLabel: string;
+      hackathonBadge: string;
+      pillars: MethodPillar[];
     };
     work: {
       heading: string;
@@ -182,18 +203,19 @@ export type PortfolioContent = {
   stackLayers: StackLayer[];
   projects: Project[];
   experienceLedger: ExperienceItem[];
+  certifications: CredentialItem[];
 };
 
 const contentEn: PortfolioContent = {
   locale: 'en',
   profile: {
     ...contactLinks,
-    role: 'Full Stack & Backend Software Engineer',
+    role: 'Full Stack Developer · Node.js, React & Applied AI',
     location: 'Porto Alegre, Brazil',
     languages: 'Portuguese (Native) · English (Advanced)',
     resumeUrl: resumeFiles.en,
-    headline: 'I build reliable web applications, backend systems, and AI products.',
-    lead: 'Full-stack software engineer working with Node.js, TypeScript, React, Next.js, and PostgreSQL—focused on clean architecture, automation, and practical AI integration.',
+    headline: 'Full Stack Engineer building web products, reliable APIs, and production AI.',
+    lead: 'From business rules to production with Python, Node.js, React, PostgreSQL, and schema-validated AI. Shipped an enterprise B2B portal (80% faster tests, 99% fewer SQL queries), a 100+ device backend at UFSM, 20 min → 3 sec automation, and AI products like MasterMe.',
     coreStack: [
       'Node.js',
       'TypeScript',
@@ -203,6 +225,8 @@ const contentEn: PortfolioContent = {
       'Python',
       'Docker',
       'AWS',
+      'CI/CD',
+      'QA & Testing',
       'Applied AI',
     ],
     thesis: 'Software quality is determined before the first line of code.',
@@ -212,60 +236,94 @@ const contentEn: PortfolioContent = {
     nav: {
       work: 'Work',
       about: 'About',
-      resume: 'Résumé',
+      resume: 'Resume',
       contact: 'Contact',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
       languageLabel: 'Select language',
     },
     hero: {
-      ctaWork: 'Selected Work',
-      ctaResume: 'Download Résumé',
+      ctaWork: 'View Projects',
+      ctaResume: 'Download Resume',
       portraitAlt: 'Portrait of João Cortabitart',
     },
     impact: {
-      ariaLabel: 'Verified engineering outcomes',
+      ariaLabel: 'Measured outcomes',
+    },
+    method: {
+      eyebrow: 'In the AI Era',
+      heading: 'AI writes code. I own the product.',
+      subtitle:
+        'Using AI for speed while keeping architecture, data accuracy, and quality under human control.',
+      validatedLabel: 'Validated in',
+      hackathonBadge: 'Hackathon Build',
+      pillars: [
+        {
+          id: 'framing',
+          title: 'Business Before Code',
+          description:
+            'I talk to stakeholders, map real rules, and prevent useless features before prompting.',
+        },
+        {
+          id: 'spec',
+          title: 'Clean System Design',
+          description:
+            'I model databases and APIs upfront instead of patching fragile AI-generated code.',
+        },
+        {
+          id: 'ai',
+          title: 'Schema-Checked AI',
+          description:
+            'Every AI output is validated with Zod schemas and grounded in real database records.',
+        },
+        {
+          id: 'gates',
+          title: 'Automated CI/CD & Test Gates',
+          description:
+            'Automated tests, security scans, and code review run before release (suites cut by 80%).',
+        },
+      ],
     },
     work: {
       heading: 'Selected Work',
-      subtitle: 'Real product interfaces and systems built from architecture to deployment.',
+      subtitle: 'Production web apps, AI workflows, and backend systems with measurable results.',
       allProjects: 'All projects',
       screensLabel: 'screens',
-      viewCaseStudy: 'View case study',
+      viewCaseStudy: 'View project',
       backendMobileHeading: 'Backend & Mobile Systems',
       viewArchitecture: 'View architecture',
-      archiveEyebrow: 'Selected Work & Archive',
+      archiveEyebrow: 'Portfolio',
       archiveHeading: 'All Projects',
       archiveLead:
-        'Web applications, backend architectures, distributed C++17 services, and offline-first mobile software—documented with screenshots or system diagrams.',
+        '8 shipped systems across full-stack web, APIs, AI workflows, and mobile, each backed by real screens or architecture diagrams.',
     },
     stackExplorer: {
-      eyebrow: 'Architecture & Core Stack',
-      heading: 'How the stack fits together',
+      eyebrow: 'Tech Stack',
+      heading: 'Stack & Project Map',
       subtitle:
-        'Select any architectural layer to inspect core technologies and jump directly to verified projects built with them.',
-      hint3d: 'Click a layer or drag to orbit',
-      hintStatic: 'Click any layer to inspect stack & projects',
-      coreTechLabel: 'Core technologies',
-      appliedInLabel: 'Applied in',
+        'Select any layer to inspect the technologies used and open the matching projects.',
+      hint3d: 'Select a layer to inspect technologies and projects',
+      hintStatic: 'Select a layer to inspect technologies and projects',
+      coreTechLabel: 'Technologies',
+      appliedInLabel: 'Used in',
       selectLayerAria: 'Select architecture layer',
     },
     experience: {
-      heading: 'Experience & Education',
+      heading: 'Experience & Credentials',
       philosophy:
-        'Software quality is determined before the first line of code. I focus on explicit domain boundaries, maintainable backend systems, and practical AI integration with human code review.',
+        'Proven impact across enterprise HR tech, university research, and automation, backed by formal software engineering education.',
     },
     caseStudy: {
       breadcrumbWork: 'Work',
       liveProduct: 'Live Product',
-      viewGithub: 'View GitHub',
+      viewGithub: 'GitHub',
       role: 'Role',
       status: 'Status',
       stack: 'Stack',
       blueprintCaptionPrefix: 'System architecture diagram for',
       problemHeading: 'The Problem',
       solutionHeading: 'The Solution',
-      capabilitiesHeading: 'Key Capabilities',
+      capabilitiesHeading: 'Key Features',
       technicalSummary: 'Technical Architecture & Decisions',
       decisionsHeading: 'Engineering Decisions',
       takeawayHeading: 'Key Takeaway',
@@ -278,100 +336,108 @@ const contentEn: PortfolioContent = {
     about: {
       eyebrow: 'About',
       introLead:
-        "I'm João Cortabitart, a Full Stack & Backend Software Engineer based in Porto Alegre, Brazil. I design and build web applications, resilient backend architectures, automation pipelines, and AI-powered products.",
+        "I'm João Cortabitart, a Full Stack Engineer in Porto Alegre, Brazil (FIAP Software Engineering). I take products from business rules to production across enterprise HR tech, real-time backends, automation, and AI web apps.",
       introBody:
-        'My recent work spans a multithreaded C++17 physical access controller for 100+ university ESP microcontrollers at UFSM — NERSEC, Python and Firebase contract automation at Spray Solutions (cutting generation from ~20 min to ~3 sec), and MasterMe—an AI technical study workspace backed by a recoverable PostgreSQL worker queue and Google Gemini evaluations.',
-      ctaWork: 'Explore Work',
-      ctaResume: 'Download Résumé',
-      experienceHeading: 'Experience & Education',
+        'I take features from problem framing to production, measuring every gain with concrete benchmarks and automated quality gates.',
+      ctaWork: 'View Projects',
+      ctaResume: 'Download Resume',
+      experienceHeading: 'Experience & Credentials',
     },
     contact: {
       eyebrow: 'Contact',
-      heading: "Let's talk about your next software build.",
-      lead: "I'm open to full-stack, backend, and applied AI roles or focused technical builds. Reach out directly by email or review my code and résumé below.",
+      heading: "Let's talk about your next project or role.",
+      lead: 'Available for Full Stack / Backend roles and custom web or AI product builds. Email me directly or check my GitHub and Resume below.',
       copyEmail: 'Copy Email',
       copied: 'Copied',
-      downloadResume: 'Download Résumé (PDF)',
+      downloadResume: 'Download Resume (PDF)',
     },
     footer: {
-      heading: "Let's build something dependable.",
-      lead: 'Open to full-stack, backend, and applied AI roles or focused technical builds.',
+      heading: "Let's build something great.",
+      lead: 'Open to Full Stack & Backend roles as well as custom web, automation, and AI projects.',
       copyEmail: 'Copy Email',
       copied: 'Copied',
-      downloadResume: 'Download Résumé',
+      downloadResume: 'Download Resume',
     },
     notFound: {
-      heading: 'This page could not be found.',
+      heading: 'Page not found.',
       body: 'The page you requested does not exist or may have moved.',
       ctaHome: 'Back to home',
     },
   },
   impactMetrics: [
     {
-      id: 'spray-automation',
+      id: 'gp-test-opt',
+      metric: '80% faster tests',
+      label: '30 min → 6 min on a 3,700+ test suite; client portal down to ~20s via Docker & WSL2',
+    },
+    {
+      id: 'gp-n1-fix',
+      metric: '99% fewer queries',
+      label: 'Fixed N+1 SQL bottlenecks (7,700+ → <30 queries), cutting response from ~10s to 40ms',
+    },
+    {
+      id: 'spray-ufsm',
       metric: '20 min → 3 sec',
-      label: 'Automated contract generation in Python & Firebase (Spray Solutions)',
-    },
-    {
-      id: 'ufsm-docker',
-      metric: '30 min → 10 sec',
-      label: 'Standardized Docker setup for a C++17 university lab (UFSM)',
-    },
-    {
-      id: 'nersec-doors',
-      metric: '100+ doors',
-      label: 'Concurrent C++17 & MQTT physical access controller (NERSEC / UFSM)',
+      label: 'Contract automation at Spray Solutions + 100+ device real-time backend at UFSM',
     },
   ],
   stackLayers: [
     {
       id: 'frontend',
       code: '01',
-      title: 'Frontend & Product Interfaces',
-      shortLabel: 'Frontend',
+      title: 'Frontend & UI/UX Engineering',
+      shortLabel: 'Frontend & UI/UX',
       summary:
-        'Fast, accessible web and mobile interfaces structured for clarity, type safety, and predictable state management.',
-      technologies: ['React', 'Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'Apollo Client'],
-      projectSlugs: ['masterme', 'youcourse', 'clinical-simulator', 'mindbox', 'ctgrana'],
+        'Accessible UI/UX and responsive web and mobile interfaces built with React, Next.js, TypeScript, and Tailwind CSS.',
+      technologies: ['React', 'Next.js', 'TypeScript', 'React Native', 'Tailwind CSS'],
+      projectSlugs: ['masterme', 'commerce-copilot', 'youcourse', 'clinical-simulator', 'ctgrana'],
     },
     {
       id: 'backend',
       code: '02',
-      title: 'Backend, APIs & Concurrency',
+      title: 'Backend, APIs & Workers',
       shortLabel: 'Backend & APIs',
       summary:
-        'Domain-driven REST and GraphQL APIs, multithreaded systems, authentication boundaries, and reliable background workers.',
-      technologies: ['Node.js', 'TypeScript', 'NestJS', 'Express', 'Python', 'Go', 'C++17', 'REST & GraphQL'],
-      projectSlugs: ['masterme', 'nersec-controller', 'youcourse', 'clinical-simulator', 'mindbox'],
+        'Multi-tenant Python and Node.js REST/GraphQL APIs, SQL optimization, authentication, and concurrent job queues.',
+      technologies: ['Node.js', 'TypeScript', 'NestJS', 'Express', 'Python', 'Go', 'REST & GraphQL', 'Queues & Workers'],
+      projectSlugs: ['masterme', 'commerce-copilot', 'nersec-controller', 'youcourse', 'clinical-simulator'],
     },
     {
       id: 'data-ai',
       code: '03',
-      title: 'Data Modeling & Applied AI',
-      shortLabel: 'Data & Applied AI',
+      title: 'Databases & Schema-Validated AI',
+      shortLabel: 'Data & AI',
       summary:
-        'Relational schema design, transactional job queues, offline-first SQLite accounting, and schema-verified Gemini workflows.',
-      technologies: ['PostgreSQL', 'MySQL', 'SQLite (WAL)', 'Prisma', 'Google Gemini', 'Zod', 'Firebase'],
-      projectSlugs: ['masterme', 'clinical-simulator', 'nersec-controller', 'youcourse', 'ctgrana'],
+        'Relational modeling in PostgreSQL/MySQL, Zod-validated LLM tool calling, persistent job queues with checkpoints, and source-grounded RAG.',
+      technologies: ['PostgreSQL', 'MySQL', 'SQLite', 'Prisma', 'Google Gemini', 'Zod', 'Firebase'],
+      projectSlugs: ['masterme', 'commerce-copilot', 'clinical-simulator', 'nersec-controller', 'youcourse', 'ctgrana'],
     },
     {
       id: 'cloud',
       code: '04',
-      title: 'Cloud, Containers & Delivery',
-      shortLabel: 'Cloud & DevOps',
+      title: 'Cloud, Docker, CI/CD & QA',
+      shortLabel: 'Cloud, CI/CD & QA',
       summary:
-        'Reproducible Docker setups, protected cloud media pipelines, edge deployments, and automated CI/CD verification.',
-      technologies: ['Docker', 'AWS (S3, CloudFront, EC2)', 'Cloudflare Workers', 'OCI', 'GitHub Actions', 'Caddy'],
-      projectSlugs: ['masterme', 'youcourse', 'nersec-controller', 'mindbox'],
+        'Reproducible Docker environments, GitHub Actions CI/CD, automated QA with Vitest/pytest, security gates, and AWS/cloud failover.',
+      technologies: [
+        'Docker',
+        'GitHub Actions',
+        'CI/CD',
+        'QA & Testing',
+        'Vitest & pytest',
+        'AWS (S3, CloudFront, EC2)',
+        'Cloudflare Workers',
+      ],
+      projectSlugs: ['commerce-copilot', 'masterme', 'youcourse', 'clinical-simulator', 'nersec-controller'],
     },
   ],
   projects: [
     {
       slug: 'masterme',
       name: 'MasterMe',
-      category: 'AI Learning Workspace',
+      category: 'Grounded AI Learning Workspace',
       summary:
-        'Turns dense technical books into structured study plans, source-grounded AI evaluations, and practice projects.',
+        'Source-grounded AI study platform with Zod-validated Gemini evaluations, recoverable PostgreSQL worker queues, and transactional credit guards.',
       screenshots: [
         {
           src: '/media/screenshots/masterme/01-study-workspace.png',
@@ -409,7 +475,7 @@ const contentEn: PortfolioContent = {
             "Preserved study answers and evaluations organized in the book's chapter order.",
         },
       ],
-      tags: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'AI'],
+      tags: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'AI', 'Docker', 'CI/CD', 'QA & Testing'],
       role: 'Solo Architect & Full Stack Engineer',
       status: 'Live product',
       repository: 'https://github.com/J-V-S-C/MasterMe-API',
@@ -466,7 +532,63 @@ const contentEn: PortfolioContent = {
         'Designed deterministic Today/Practice focus and delayed review schedules (1–60d) rather than opaque black-box recommendations.',
       ],
       learning:
-        'Treating AI workflows as stateful backend systems—with checkpoints, credit boundaries, and explicit schemas—is what makes them reliable in production.',
+        'Treating AI workflows as stateful backend systems, with checkpoints, credit boundaries, and explicit schemas, is what makes them reliable in production.',
+      featuredVisual: true,
+    },
+    {
+      slug: 'commerce-copilot',
+      name: 'Commerce Copilot',
+      category: 'Grounded AI E-commerce',
+      summary:
+        'AI shopping assistant connected to a PostgreSQL catalog via schema-validated tool calling, strict price/stock guardrails, and automated CI & security quality gates.',
+      screenshots: [],
+      blueprint: 'commerce-copilot',
+      tags: ['Node.js', 'TypeScript', 'Next.js', 'PostgreSQL', 'Gemini', 'Zod', 'Docker', 'CI/CD', 'QA & Testing'],
+      role: 'Product & Full Stack Engineer',
+      status: 'Active engineering build',
+      repository: 'https://github.com/J-V-S-C/smart-ecommerce-api',
+      problem:
+        'Generic e-commerce chatbots hallucinate prices, invent stock, or fail to help non-technical buyers compare hardware tradeoffs reliably.',
+      solution:
+        'Built an end-to-end storefront, merchant admin, and Gemini shopping copilot driven by Zod-validated backend tool calls, enforcing zero invented prices or stock alongside automated CI/CD, test coverage, and Semgrep gates.',
+      features: [
+        {
+          title: 'Controlled AI tool calling',
+          description:
+            'Translates buyer intent into structured Zod schemas that invoke verified catalog search, comparison, and cart tools without altering prices or executing unauthorized payments.',
+        },
+        {
+          title: 'Automated CI & security gates',
+          description:
+            'Every change runs strict Biome lint, Vitest unit & integration coverage, Semgrep static security analysis, secret scanning, Shellcheck, and Actionlint.',
+        },
+        {
+          title: 'Full storefront, compare & admin',
+          description:
+            'Includes hardware catalog filtering, side-by-side spec comparison, seller-grouped cart checkout, merchant administration, and Vitest test coverage.',
+        },
+      ],
+      technical: [
+        {
+          label: 'Frontend & Experience',
+          detail: 'Next.js, React, TypeScript, and accessible storefront, compare, cart, and AI copilot drawer flows.',
+        },
+        {
+          label: 'Backend & AI',
+          detail: 'Express, Prisma + PostgreSQL, Google GenAI SDK with Zod tool schemas, Argon2 password hashing, and OpenAPI.',
+        },
+        {
+          label: 'Quality & Security Gates',
+          detail: 'Automated validate:ci and validate:security scripts: Biome CI, Vitest coverage, Semgrep SAST, secret checks, pnpm audit, Actionlint, and Shellcheck.',
+        },
+      ],
+      decisions: [
+        'Forbade the LLM from generating free-form pricing or stock claims: every recommendation must be grounded in verified backend tool outputs.',
+        'Wired pre-commit hooks and release-gating security checks (Semgrep, secret scan, coverage) directly into the repository so quality does not depend on memory.',
+        'Framed actors, constraints, and non-functional targets in scope.md before coding so both human and AI-assisted iterations stay aligned.',
+      ],
+      learning:
+        'Combining clear product framing with automated security/test quality gates turns AI from a fragile demo into dependable production software.',
       featuredVisual: true,
     },
     {
@@ -499,7 +621,7 @@ const contentEn: PortfolioContent = {
           caption: 'Module creation and ordering for structured course delivery.',
         },
       ],
-      tags: ['Node.js', 'NestJS', 'Next.js', 'AWS', 'React', 'PostgreSQL'],
+      tags: ['Node.js', 'NestJS', 'Next.js', 'AWS', 'React', 'PostgreSQL', 'Docker'],
       role: 'Full Stack Engineer',
       status: 'Portfolio project',
       repository: 'https://github.com/J-V-S-C/youcourse-api',
@@ -571,7 +693,7 @@ const contentEn: PortfolioContent = {
             'Simulated patient room with real-time vital signs, symptom severity monitor, and interactive clinical dialogue.',
         },
       ],
-      tags: ['Next.js', 'React', 'Python', 'AI'],
+      tags: ['Next.js', 'React', 'Python', 'AI', 'Docker'],
       role: 'Application & API Developer (Team Academic Project)',
       status: 'FIAP / Hospital Moinhos de Vento Challenge',
       repository: 'https://github.com/J-V-S-C/simulador-critico-backend',
@@ -626,93 +748,20 @@ const contentEn: PortfolioContent = {
       featuredVisual: true,
     },
     {
-      slug: 'mindbox',
-      name: 'MindBox',
-      category: 'Study Planner',
-      summary:
-        'Organizes multi-subject learning roadmaps, categories, deadlines, and recurring study tasks on a Go and GraphQL backend.',
-      screenshots: [
-        {
-          src: '/media/screenshots/mindbox/01-roadmaps-overview.jpg',
-          title: 'Roadmaps Overview',
-          caption: 'Searchable dashboard listing active learning roadmaps.',
-        },
-        {
-          src: '/media/screenshots/mindbox/02-recurring-tasks.jpg',
-          title: 'Recurring Task Tracker',
-          caption:
-            'Category progress bar with All, Pending, Daily, and Expired task filters.',
-        },
-        {
-          src: '/media/screenshots/mindbox/03-roadmap-categories.jpg',
-          title: 'Roadmap Categories & Deadlines',
-          caption:
-            'Structured study categories with progress tracking and deadline countdowns.',
-        },
-      ],
-      tags: ['Next.js', 'TypeScript', 'Go', 'GraphQL', 'React'],
-      role: 'Full Stack Engineer',
-      status: 'Portfolio project',
-      repository: 'https://github.com/J-V-S-C/mindbox-frontend',
-      problem:
-        'Independent study across multiple subjects breaks down quickly when long-term learning roadmaps and recurring daily tasks live in separate checklists.',
-      solution:
-        'Built a unified study planner pairing a typed Go and GraphQL API with a Next.js and Apollo Client interface to track roadmaps, categories, deadlines, and recurring tasks.',
-      features: [
-        {
-          title: 'Searchable learning roadmaps',
-          description:
-            'Groups multi-step study goals into clear plans with quick overview and navigation.',
-        },
-        {
-          title: 'Categories & deadline tracking',
-          description:
-            'Organizes subjects into structured categories with progress bars and deadline countdowns.',
-        },
-        {
-          title: 'Recurring task filters',
-          description:
-            'Keeps daily, pending, and expired study activities visible alongside long-term milestones.',
-        },
-      ],
-      technical: [
-        {
-          label: 'Frontend',
-          detail: 'Next.js, React, TypeScript, Tailwind CSS, and Apollo Client.',
-        },
-        {
-          label: 'Backend & Persistence',
-          detail: 'Go server exposing a typed GraphQL API backed by PostgreSQL.',
-        },
-        {
-          label: 'Workflow',
-          detail: 'Docker containerization and GitHub Actions CI workflow.',
-        },
-      ],
-      decisions: [
-        'Paired Go with GraphQL to enforce strict schema contracts between backend resolvers and frontend queries.',
-        'Used Apollo Client in Next.js for consistent client-side caching across roadmaps and recurring task filters.',
-        'Modeled roadmaps, categories, and task recurrence relationally in PostgreSQL for predictable progress aggregation.',
-      ],
-      learning:
-        'Combining a typed Go GraphQL server with Apollo Client made evolving relational study views clean and predictable.',
-      featuredVisual: true,
-    },
-    {
       slug: 'nersec-controller',
-      name: 'NERSEC Access Controller',
-      category: 'Distributed IoT Backend',
+      name: 'Access Control Backend (UFSM)',
+      category: 'Real-Time Backend Service',
       summary:
-        'Multithreaded C++17 server managing encrypted RFID access across 100+ university ESP microcontrollers at UFSM.',
+        'Non-blocking backend processing real-time access events for 100+ connected devices via queues, workers, MySQL, and Docker.',
       screenshots: [],
       blueprint: 'nersec',
-      tags: ['C++', 'MySQL', 'Docker', 'IoT / MQTT'],
-      role: 'Backend Research Assistant (UFSM — NERSEC)',
-      status: 'University research system (Oct–Dec 2025)',
+      tags: ['Queues & Workers', 'MySQL', 'Docker', 'C++', 'CI/CD'],
+      role: 'Backend Developer (UFSM NERSEC)',
+      status: 'University production system (Oct–Dec 2025)',
       problem:
         'Coordinating physical RFID access across 100+ university doors requires encrypted transport and non-blocking event handling so database latency never stalls live MQTT traffic.',
       solution:
-        'Architected a multithreaded C++17 Producer-Consumer controller separating MQTT 5 + mTLS ingestion from thread_local MySQL prepared statements, with OpenSSL SHA-256, OTA firmware updates, and Dockerized lab onboarding.',
+        'Architected a multithreaded C++ Producer-Consumer controller separating MQTT + mTLS ingestion from thread-safe MySQL prepared statements, with OpenSSL SHA-256, OTA firmware updates, and Dockerized lab onboarding.',
       features: [
         {
           title: 'Producer-Consumer concurrency',
@@ -733,7 +782,7 @@ const contentEn: PortfolioContent = {
       technical: [
         {
           label: 'Core Server',
-          detail: 'C++17 multithreaded Producer-Consumer architecture supporting 100+ ESP microcontrollers.',
+          detail: 'C++ multithreaded Producer-Consumer architecture supporting 100+ ESP microcontrollers.',
         },
         {
           label: 'Security & Transport',
@@ -751,19 +800,19 @@ const contentEn: PortfolioContent = {
         'Containerized the entire research stack in Docker, cutting new contributor onboarding from ~30 minutes to ~10 seconds.',
       ],
       learning:
-        'Clear concurrency boundaries in C++17—paired with reproducible Docker onboarding—raise both system stability and team productivity.',
+        'Clear concurrency boundaries in C++, paired with reproducible Docker onboarding, raise both system stability and team productivity.',
       featuredVisual: false,
       systemStrip: true,
     },
     {
       slug: 'ctgrana',
       name: 'CtGrana',
-      category: 'Offline-First Mobile App',
+      category: 'Personal Finance Mobile App',
       summary:
-        'Personal finance mobile app built with React Native, local SQLite (WAL), Zod validation, and integer-cent accounting.',
+        'Offline-first finance app in React Native, TypeScript, and SQLite, designed for accurate tracking even without internet.',
       screenshots: [],
       blueprint: 'ctgrana',
-      tags: ['React Native', 'TypeScript', 'Mobile', 'SQLite'],
+      tags: ['React Native', 'TypeScript', 'SQLite', 'Zod'],
       role: 'Mobile & Data Architecture Engineer',
       status: 'Offline-first mobile build',
       problem:
@@ -807,112 +856,78 @@ const contentEn: PortfolioContent = {
         'Validated all financial payloads at the boundary with Zod before writing to storage.',
       ],
       learning:
-        'Correct data primitives—integer cents, WAL durability, and strict input schemas—eliminate entire categories of finance bugs early.',
+        'Correct data primitives, including integer cents, WAL durability, and strict input schemas, eliminate entire categories of finance bugs early.',
       featuredVisual: false,
       systemStrip: true,
-    },
-    {
-      slug: 'shopping-system',
-      name: 'Shopping System',
-      category: 'Ecommerce Web App',
-      summary:
-        'Storefront and inventory management web app with product catalog, shopping cart, order approval workflow, and category admin.',
-      screenshots: [
-        {
-          src: '/media/screenshots/shopping-system/01-product-catalog.png',
-          title: 'Product Catalog',
-          caption:
-            'Available catalog items with pricing, stock availability, and add-to-cart controls.',
-        },
-        {
-          src: '/media/screenshots/shopping-system/02-shopping-cart.png',
-          title: 'Shopping Cart',
-          caption: 'Line-item quantity controls, live subtotal calculation, and order checkout.',
-        },
-        {
-          src: '/media/screenshots/shopping-system/03-order-approvals.png',
-          title: 'Order Status Workflow',
-          caption: 'Administrative tracking across pending, approved, and rejected orders.',
-        },
-        {
-          src: '/media/screenshots/shopping-system/04-category-management.png',
-          title: 'Category Administration',
-          caption: 'Category creation and management for organizing store inventory.',
-        },
-      ],
-      tags: ['JavaScript', 'Node.js', 'MySQL', 'HTML / CSS'],
-      role: 'Full Stack Web Developer',
-      status: 'Foundational project',
-      repository: 'https://github.com/J-V-S-C/ShoppingSystem',
-      problem:
-        'Small retail storefronts need a straightforward browsing and cart flow for customers alongside clear order approval and category tools for store administrators.',
-      solution:
-        'Built a responsive storefront and admin web application covering catalog browsing, cart totals, order approval status tracking, and category management backed by MySQL.',
-      features: [
-        {
-          title: 'Catalog & shopping cart',
-          description:
-            'Displays stock availability, pricing, line-item quantity updates, and live subtotal checkout.',
-        },
-        {
-          title: 'Order approval workflow',
-          description:
-            'Lets administrators review and track pending, approved, and rejected orders cleanly.',
-        },
-        {
-          title: 'Category management',
-          description:
-            'Provides creation and maintenance controls to keep store inventory organized.',
-        },
-      ],
-      technical: [
-        {
-          label: 'Interface',
-          detail: 'JavaScript, semantic HTML, and responsive CSS.',
-        },
-        {
-          label: 'Data',
-          detail: 'MySQL relational database for products, categories, and order states.',
-        },
-      ],
-      decisions: [
-        'Implemented core storefront and admin interactions directly in vanilla JavaScript, HTML, and CSS to strengthen fundamentals.',
-        'Separated customer cart flows from administrative order approval and category screens.',
-      ],
-      learning:
-        'Strengthened foundational web layout, relational data modeling, and end-to-end CRUD workflow design.',
-      featuredVisual: false,
     },
   ],
   experienceLedger: [
     {
+      period: 'Dec 2026–Present',
+      organization: 'GP Gestão RH',
+      role: 'Full Stack Developer Intern (Focused on AI)',
+      summary: 'Autonomous end-to-end delivery of a multi-tenant B2B HR portal and AI-accelerated CI/performance gains.',
+      highlights: [
+        'Owned B2B portal & business rules end-to-end for 3 enterprise groups (200+ units, B3-listed client)',
+        'Cut test suites 80% (30 min → 6 min; portal ~9 min → 20s) with AI-assisted workflows & Docker/WSL2',
+        'Eliminated N+1 SQL bottlenecks (99% fewer queries, ~10s → 40ms) + migration-safe CI/CD deploy gates',
+        'Designed ~US$ 4/mo cloud failover architecture & led AI model evaluation and GEO research',
+      ],
+    },
+    {
       period: 'Oct–Dec 2025',
-      organization: 'UFSM — NERSEC',
-      role: 'Backend Research Assistant',
-      summary:
-        'Architected a multithreaded C++17 MQTT 5 / mTLS access controller for 100+ university ESP microcontrollers and Dockerized lab onboarding from ~30 min to ~10 sec.',
+      organization: 'UFSM (NERSEC)',
+      role: 'Backend Developer',
+      summary: 'Non-blocking multi-threaded backend for 100+ devices, Docker standardization, and GitHub Actions CI.',
+      highlights: [
+        'Engineered multi-threaded backend with async FIFO queues handling 100+ devices over MQTT/TLS',
+        'Eliminated thread blocking & race conditions using prepared MySQL persistence for real-time logs',
+        'Standardized multi-stage Docker setup (30 min → 10 sec) and built GitHub Actions unit-test CI pipelines',
+      ],
     },
     {
       period: 'Jan–Mar 2025',
       organization: 'Spray Solutions',
-      role: 'Full Stack Intern',
-      summary:
-        'Built Python and Firebase contract automation cutting generation from ~20 min to ~3 sec per contract, plus Excel-to-Firebase bulk catalog ingestion and Flutter maintenance.',
+      role: 'Full Stack Developer Intern',
+      summary: 'Agile product iteration, business workflow automation, and high-speed data imports.',
+      highlights: [
+        'Translated manual business rules into Python/Firebase contract automation: 20 min → 3 sec',
+        'Automated bulk Excel product catalog imports directly into Firebase (<3 sec processing)',
+        'Iterated on web & mobile UIs in Agile Scrum sprints, resolving bottlenecks around real user pain points',
+      ],
     },
     {
       period: '2026–2029',
       organization: 'FIAP',
       role: 'B.S. in Software Engineering',
-      summary:
-        'Undergraduate program centered on software architecture, requirements engineering, and applied industry projects such as the Hospital Moinhos de Vento Clinical Simulator.',
+      summary: 'Software architecture, Agile delivery, business requirements, and applied AI projects.',
+      highlights: [
+        'Focus on software architecture, Agile methods, and business requirements engineering',
+        'Built the AI-powered Clinical Simulator for the Hospital Moinhos de Vento industry challenge',
+        'Applied product discovery, domain modeling, and automated quality gates across team builds',
+      ],
     },
     {
-      period: '2025',
+      period: '2023–2025',
       organization: 'CTISM / UFSM',
       role: 'Technical Diploma in Web Development',
-      summary:
-        'Technical foundation in web engineering, relational databases, and full-stack software delivery.',
+      summary: 'Full-stack web development, networks/protocols, and relational databases.',
+      highlights: [
+        'Strong foundation in full-stack web development, HTTP/networks, and relational databases',
+        'Delivered end-to-end web and database applications from business requirements to deployment',
+      ],
     },
+  ],
+  certifications: [
+    {
+      label: 'FIAP / Hospital Moinhos de Vento Industry Challenge',
+      href: '/projects/clinical-simulator',
+    },
+    { label: 'PostgreSQL: DML & DDL' },
+    { label: 'Java & Object-Oriented Programming' },
+    { label: 'Web Networks & Protocols' },
+    { label: 'Agile Scrum' },
+    { label: 'Oracle Cloud Infrastructure (OCI)' },
   ],
 };
 
@@ -920,12 +935,12 @@ const contentPt: PortfolioContent = {
   locale: 'pt',
   profile: {
     ...contactLinks,
-    role: 'Engenheiro de Software Full Stack & Backend',
+    role: 'Desenvolvedor Full Stack · Node.js, React e IA Aplicada',
     location: 'Porto Alegre, Brasil',
     languages: 'Português (Nativo) · Inglês (Avançado)',
     resumeUrl: resumeFiles.pt,
-    headline: 'Construo aplicações web confiáveis, sistemas backend e produtos com IA.',
-    lead: 'Engenheiro full stack focado em Node.js, TypeScript, React, Next.js e PostgreSQL—unindo arquitetura limpa, automação e integração prática de IA.',
+    headline: 'Engenheiro Full Stack construindo produtos web, APIs confiáveis e IA em produção.',
+    lead: 'Das regras de negócio à produção com Python, Node.js, React, PostgreSQL e IA validada. Entreguei portal B2B corporativo (testes 80% mais rápidos, 99% menos queries), backend para 100+ dispositivos na UFSM, automação de 20 min → 3 seg e produtos com IA como o MasterMe.',
     coreStack: [
       'Node.js',
       'TypeScript',
@@ -935,6 +950,8 @@ const contentPt: PortfolioContent = {
       'Python',
       'Docker',
       'AWS',
+      'CI/CD',
+      'QA & Testes',
       'IA Aplicada',
     ],
     thesis: 'A qualidade do software é decidida antes da primeira linha de código.',
@@ -956,41 +973,75 @@ const contentPt: PortfolioContent = {
       portraitAlt: 'Retrato de João Cortabitart',
     },
     impact: {
-      ariaLabel: 'Resultados verificados de engenharia',
+      ariaLabel: 'Resultados alcançados',
+    },
+    method: {
+      eyebrow: 'Na Era da IA',
+      heading: 'IA gera código. Eu garanto o produto.',
+      subtitle:
+        'Uso IA para acelerar entregas mantendo arquitetura, dados e qualidade sob controle.',
+      validatedLabel: 'Validado em',
+      hackathonBadge: 'Projeto de Hackathon',
+      pillars: [
+        {
+          id: 'framing',
+          title: 'Negócio Antes do Código',
+          description:
+            'Alinho regras com stakeholders e mapeio riscos antes de escrever a primeira linha.',
+        },
+        {
+          id: 'spec',
+          title: 'Arquitetura Limpa',
+          description:
+            'Projeto banco de dados e APIs desde o início em vez de remendar código gerado.',
+        },
+        {
+          id: 'ai',
+          title: 'IA Validada por Schema',
+          description:
+            'Toda resposta da IA passa por validação estrita e dados reais, nunca no escuro.',
+        },
+        {
+          id: 'gates',
+          title: 'CI/CD & Testes Automatizados',
+          description:
+            'Testes, checagens de segurança e revisão antes de cada deploy (suítes reduzidas em 80%).',
+        },
+      ],
     },
     work: {
       heading: 'Projetos em Destaque',
-      subtitle: 'Interfaces e sistemas reais construídos da arquitetura ao deploy.',
+      subtitle: 'Aplicações web em produção, fluxos com IA e sistemas backend com resultados mensuráveis.',
       allProjects: 'Todos os projetos',
       screensLabel: 'telas',
-      viewCaseStudy: 'Ver estudo de caso',
+      viewCaseStudy: 'Ver projeto',
       backendMobileHeading: 'Sistemas Backend & Mobile',
       viewArchitecture: 'Ver arquitetura',
-      archiveEyebrow: 'Projetos & Arquivo',
+      archiveEyebrow: 'Portfólio',
       archiveHeading: 'Todos os Projetos',
       archiveLead:
-        'Aplicações web, arquiteturas backend, serviços distribuídos em C++17 e aplicativos mobile offline-first—documentados com capturas reais ou diagramas de arquitetura.',
+        '8 sistemas entregues entre web full stack, APIs, fluxos com IA e mobile, documentados com telas reais ou diagramas de arquitetura.',
     },
     stackExplorer: {
-      eyebrow: 'Arquitetura & Stack Principal',
-      heading: 'Como a stack se conecta na prática',
+      eyebrow: 'Stack Principal',
+      heading: 'Mapa de Stack & Projetos',
       subtitle:
-        'Selecione qualquer camada arquitetural para inspecionar as tecnologias principais e acessar diretamente os projetos verificados.',
-      hint3d: 'Clique em uma camada ou arraste para girar',
-      hintStatic: 'Clique em qualquer camada para explorar stack e projetos',
-      coreTechLabel: 'Tecnologias principais',
-      appliedInLabel: 'Aplicado em',
+        'Selecione qualquer camada para ver as tecnologias usadas e abrir os projetos correspondentes.',
+      hint3d: 'Selecione uma camada para ver tecnologias e projetos',
+      hintStatic: 'Selecione uma camada para ver tecnologias e projetos',
+      coreTechLabel: 'Tecnologias',
+      appliedInLabel: 'Usado em',
       selectLayerAria: 'Selecionar camada de arquitetura',
     },
     experience: {
       heading: 'Experiência & Formação',
       philosophy:
-        'A qualidade do software é decidida antes da primeira linha de código. Foco em fronteiras claras de domínio, sistemas backend sustentáveis e integração prática de IA com revisão humana de código.',
+        'Impacto comprovado em HR Tech corporativo, pesquisa universitária e automação, apoiado por formação em Engenharia de Software.',
     },
     caseStudy: {
       breadcrumbWork: 'Projetos',
       liveProduct: 'Produto no Ar',
-      viewGithub: 'Ver GitHub',
+      viewGithub: 'GitHub',
       role: 'Atuação',
       status: 'Status',
       stack: 'Stack',
@@ -1010,24 +1061,24 @@ const contentPt: PortfolioContent = {
     about: {
       eyebrow: 'Sobre',
       introLead:
-        'Sou João Cortabitart, Engenheiro de Software Full Stack & Backend baseado em Porto Alegre, Brasil. Projeto e desenvolvo aplicações web, arquiteturas backend resilientes, automações e produtos com IA.',
+        'Sou João Cortabitart, Engenheiro Full Stack em Porto Alegre (Engenharia de Software na FIAP). Levo produtos das regras de negócio à produção entre HR Tech corporativo, backends em tempo real, automação e aplicações web com IA.',
       introBody:
-        'Meu trabalho recente inclui um controlador físico de acesso multithread em C++17 para mais de 100 microcontroladores ESP na UFSM — NERSEC, automação de contratos em Python e Firebase na Spray Solutions (reduzindo a geração de ~20 min para ~3 seg) e o MasterMe—um ambiente de estudos técnicos com IA apoiado por fila recuperável em PostgreSQL e avaliações com Google Gemini.',
+        'Assumo entregas da descoberta do problema à produção, medindo cada ganho com benchmarks reais e quality gates automatizados.',
       ctaWork: 'Ver Projetos',
       ctaResume: 'Baixar Currículo',
       experienceHeading: 'Experiência & Formação',
     },
     contact: {
       eyebrow: 'Contato',
-      heading: 'Vamos conversar sobre seu próximo projeto.',
-      lead: 'Aberto a oportunidades full stack, backend e IA aplicada, ou projetos técnicos sob medida. Envie um e-mail diretamente ou confira meu código e currículo abaixo.',
+      heading: 'Vamos conversar sobre seu próximo projeto ou vaga.',
+      lead: 'Disponível para vagas Full Stack / Backend e projetos sob medida de web, automação e IA. Envie um e-mail ou confira meu GitHub e Currículo abaixo.',
       copyEmail: 'Copiar E-mail',
       copied: 'Copiado',
       downloadResume: 'Baixar Currículo (PDF)',
     },
     footer: {
-      heading: 'Vamos construir software confiável.',
-      lead: 'Aberto a vagas full stack, backend e IA aplicada ou projetos técnicos focados.',
+      heading: 'Vamos construir algo sólido.',
+      lead: 'Disponível para vagas Full Stack e Backend, ou projetos sob medida de web, automação e IA.',
       copyEmail: 'Copiar E-mail',
       copied: 'Copiado',
       downloadResume: 'Baixar Currículo',
@@ -1040,70 +1091,78 @@ const contentPt: PortfolioContent = {
   },
   impactMetrics: [
     {
-      id: 'spray-automation',
+      id: 'gp-test-opt',
+      metric: 'Testes 80% mais rápidos',
+      label: '30 min → 6 min em suíte de 3.700+ testes; portal de clientes reduzido para ~20s com Docker e WSL2',
+    },
+    {
+      id: 'gp-n1-fix',
+      metric: '99% menos queries',
+      label: 'Correção de N+1 (7.700+ → <30 consultas SQL), reduzindo resposta de ~10s para 40ms',
+    },
+    {
+      id: 'spray-ufsm',
       metric: '20 min → 3 seg',
-      label: 'Geração automatizada de contratos em Python & Firebase (Spray Solutions)',
-    },
-    {
-      id: 'ufsm-docker',
-      metric: '30 min → 10 seg',
-      label: 'Ambiente Docker padronizado para laboratório C++17 (UFSM)',
-    },
-    {
-      id: 'nersec-doors',
-      metric: '100+ portas',
-      label: 'Controlador de acesso concorrente em C++17 & MQTT (NERSEC / UFSM)',
+      label: 'Automação de contratos na Spray Solutions + backend em tempo real para 100+ dispositivos na UFSM',
     },
   ],
   stackLayers: [
     {
       id: 'frontend',
       code: '01',
-      title: 'Frontend & Interfaces de Produto',
-      shortLabel: 'Frontend',
+      title: 'Frontend & UI/UX',
+      shortLabel: 'Frontend & UI/UX',
       summary:
-        'Interfaces web e mobile rápidas, acessíveis e tipadas—estruturadas para clareza e estado previsível.',
-      technologies: ['React', 'Next.js', 'TypeScript', 'React Native', 'Tailwind CSS', 'Apollo Client'],
-      projectSlugs: ['masterme', 'youcourse', 'clinical-simulator', 'mindbox', 'ctgrana'],
+        'Interfaces web e mobile responsivas com foco em UI/UX, tipagem estrita e React, Next.js, TypeScript e Tailwind CSS.',
+      technologies: ['React', 'Next.js', 'TypeScript', 'React Native', 'Tailwind CSS'],
+      projectSlugs: ['masterme', 'commerce-copilot', 'youcourse', 'clinical-simulator', 'ctgrana'],
     },
     {
       id: 'backend',
       code: '02',
-      title: 'Backend, APIs & Concorrência',
+      title: 'Backend, APIs & Workers',
       shortLabel: 'Backend & APIs',
       summary:
-        'APIs REST e GraphQL guiadas por domínio, sistemas multithread, autenticação segura e workers assíncronos confiáveis.',
-      technologies: ['Node.js', 'TypeScript', 'NestJS', 'Express', 'Python', 'Go', 'C++17', 'REST & GraphQL'],
-      projectSlugs: ['masterme', 'nersec-controller', 'youcourse', 'clinical-simulator', 'mindbox'],
+        'APIs multi-tenant em Python e Node.js (REST/GraphQL), otimização de SQL, autenticação e filas assíncronas.',
+      technologies: ['Node.js', 'TypeScript', 'NestJS', 'Express', 'Python', 'Go', 'REST & GraphQL', 'Filas & Workers'],
+      projectSlugs: ['masterme', 'commerce-copilot', 'nersec-controller', 'youcourse', 'clinical-simulator'],
     },
     {
       id: 'data-ai',
       code: '03',
-      title: 'Dados & IA Aplicada',
-      shortLabel: 'Dados & IA Aplicada',
+      title: 'Bancos de Dados & IA Validada',
+      shortLabel: 'Dados & IA',
       summary:
-        'Modelagem relacional, filas transacionais, persistência offline-first em SQLite e fluxos com Gemini validados por schema.',
-      technologies: ['PostgreSQL', 'MySQL', 'SQLite (WAL)', 'Prisma', 'Google Gemini', 'Zod', 'Firebase'],
-      projectSlugs: ['masterme', 'clinical-simulator', 'nersec-controller', 'youcourse', 'ctgrana'],
+        'Modelagem relacional em PostgreSQL/MySQL, tool calling validado com Zod, filas persistentes com checkpoints e RAG ancorado na fonte.',
+      technologies: ['PostgreSQL', 'MySQL', 'SQLite', 'Prisma', 'Google Gemini', 'Zod', 'Firebase'],
+      projectSlugs: ['masterme', 'commerce-copilot', 'clinical-simulator', 'nersec-controller', 'youcourse', 'ctgrana'],
     },
     {
       id: 'cloud',
       code: '04',
-      title: 'Cloud, Containers & Entrega',
-      shortLabel: 'Cloud & DevOps',
+      title: 'Cloud, Docker, CI/CD & QA',
+      shortLabel: 'Cloud, CI/CD & QA',
       summary:
-        'Ambientes Docker reprodutíveis, entrega protegida de mídia na nuvem, deploy em edge e pipelines CI/CD automatizados.',
-      technologies: ['Docker', 'AWS (S3, CloudFront, EC2)', 'Cloudflare Workers', 'OCI', 'GitHub Actions', 'Caddy'],
-      projectSlugs: ['masterme', 'youcourse', 'nersec-controller', 'mindbox'],
+        'Ambientes Docker reprodutíveis, CI/CD com GitHub Actions, QA automatizado com Vitest/pytest, segurança e failover em nuvem.',
+      technologies: [
+        'Docker',
+        'GitHub Actions',
+        'CI/CD',
+        'QA & Testes',
+        'Vitest & pytest',
+        'AWS (S3, CloudFront, EC2)',
+        'Cloudflare Workers',
+      ],
+      projectSlugs: ['masterme', 'commerce-copilot', 'youcourse', 'clinical-simulator', 'nersec-controller'],
     },
   ],
   projects: [
     {
       slug: 'masterme',
       name: 'MasterMe',
-      category: 'Ambiente de Estudos com IA',
+      category: 'Ambiente de Estudos com IA Ancorada',
       summary:
-        'Transforma livros técnicos densos em planos de estudo estruturados, avaliações com IA ancoradas na fonte e projetos práticos.',
+        'Plataforma de estudos com avaliações de IA validadas via Zod e ancoradas na fonte, filas recuperáveis em PostgreSQL e controle transacional de créditos.',
       screenshots: [
         {
           src: '/media/screenshots/masterme/01-study-workspace.png',
@@ -1141,7 +1200,7 @@ const contentPt: PortfolioContent = {
             'Respostas e avaliações preservadas e organizadas na ordem original dos capítulos do livro.',
         },
       ],
-      tags: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'IA'],
+      tags: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'IA', 'Docker', 'CI/CD', 'QA & Testes'],
       role: 'Arquiteto Solo & Engenheiro Full Stack',
       status: 'Produto em produção',
       repository: 'https://github.com/J-V-S-C/MasterMe-API',
@@ -1198,7 +1257,63 @@ const contentPt: PortfolioContent = {
         'Projetei a priorização de Today/Practice e revisões agendadas (1–60d) de forma determinística em vez de recomendações opacas.',
       ],
       learning:
-        'Tratar fluxos de IA como sistemas backend com estado—com checkpoints, proteção de créditos e schemas explícitos—é o que garante confiabilidade em produção.',
+        'Tratar fluxos de IA como sistemas backend com estado, com checkpoints, proteção de créditos e schemas explícitos, é o que garante confiabilidade em produção.',
+      featuredVisual: true,
+    },
+    {
+      slug: 'commerce-copilot',
+      name: 'Commerce Copilot',
+      category: 'E-commerce com IA Ancorada',
+      summary:
+        'Assistente de compras conectado a catálogo PostgreSQL via tool calling validado por Zod, travas estritas contra preços/estoque inventados e quality gates de CI e segurança.',
+      screenshots: [],
+      blueprint: 'commerce-copilot',
+      tags: ['Node.js', 'TypeScript', 'Next.js', 'PostgreSQL', 'Gemini', 'Zod', 'Docker', 'CI/CD', 'QA & Testing'],
+      role: 'Engenheiro de Produto & Full Stack',
+      status: 'Em evolução ativa',
+      repository: 'https://github.com/J-V-S-C/smart-ecommerce-api',
+      problem:
+        'Chatbots genéricos de e-commerce inventam preços, erram estoque ou não ajudam compradores não técnicos a comparar especificações de hardware com segurança.',
+      solution:
+        'Construí uma vitrine completa, painel admin e copiloto Gemini guiado por tool calling validado com Zod, garantindo zero preços ou estoque inventados junto de gates automatizados de CI/CD, cobertura e Semgrep.',
+      features: [
+        {
+          title: 'Tool calling controlado por schema',
+          description:
+            'Traduz a intenção do cliente em schemas Zod que consultam busca, comparação e carrinho reais, sem alterar preços nem aprovar pagamentos por conta própria.',
+        },
+        {
+          title: 'Quality gates de CI e segurança',
+          description:
+            'Cada alteração passa por Biome estrito, cobertura Vitest unitária e de integração, análise SAST com Semgrep, scan de segredos, Shellcheck e Actionlint.',
+        },
+        {
+          title: 'Vitrine, comparação e admin',
+          description:
+            'Inclui catálogo com filtros, comparação lado a lado, carrinho agrupado por vendedor, painel de gestão e cobertura de testes Vitest.',
+        },
+      ],
+      technical: [
+        {
+          label: 'Frontend & Experiência',
+          detail: 'Next.js, React, TypeScript e fluxos acessíveis de vitrine, comparação, carrinho e gaveta do AI Copilot.',
+        },
+        {
+          label: 'Backend & IA',
+          detail: 'Express, Prisma + PostgreSQL, SDK Google GenAI com schemas Zod, Argon2 e OpenAPI.',
+        },
+        {
+          label: 'Quality & Security Gates',
+          detail: 'Scripts automatizados validate:ci e validate:security: Biome CI, cobertura Vitest, Semgrep SAST, check de segredos, pnpm audit, Actionlint e Shellcheck.',
+        },
+      ],
+      decisions: [
+        'Proibi o LLM de gerar preços ou disponibilidade em texto livre: toda recomendação precisa vir de saídas verificadas das tools do backend.',
+        'Conectei hooks de pre-commit e gates de segurança (Semgrep, scan de segredos, cobertura) direto no repositório para que a qualidade seja verificada automaticamente.',
+        'Documentei atores, restrições e metas não funcionais no scope.md antes de codar para manter entregas humanas e assistidas por IA alinhadas.',
+      ],
+      learning:
+        'Unir enquadramento claro de produto com quality gates automatizados de teste e segurança transforma IA de demo frágil em software confiável.',
       featuredVisual: true,
     },
     {
@@ -1231,7 +1346,7 @@ const contentPt: PortfolioContent = {
           caption: 'Criação e ordenação de módulos para estruturar a grade curricular.',
         },
       ],
-      tags: ['Node.js', 'NestJS', 'Next.js', 'AWS', 'React', 'PostgreSQL'],
+      tags: ['Node.js', 'NestJS', 'Next.js', 'AWS', 'React', 'PostgreSQL', 'Docker'],
       role: 'Engenheiro Full Stack',
       status: 'Projeto de portfólio',
       repository: 'https://github.com/J-V-S-C/youcourse-api',
@@ -1303,7 +1418,7 @@ const contentPt: PortfolioContent = {
             'Sala de atendimento simulada com sinais vitais, monitor de gravidade dos sintomas e diálogo clínico interativo.',
         },
       ],
-      tags: ['Next.js', 'React', 'Python', 'IA'],
+      tags: ['Next.js', 'React', 'Python', 'IA', 'Docker'],
       role: 'Desenvolvedor de Aplicação & API (Projeto Acadêmico em Equipe)',
       status: 'Desafio FIAP / Hospital Moinhos de Vento',
       repository: 'https://github.com/J-V-S-C/simulador-critico-backend',
@@ -1358,93 +1473,20 @@ const contentPt: PortfolioContent = {
       featuredVisual: true,
     },
     {
-      slug: 'mindbox',
-      name: 'MindBox',
-      category: 'Planejador de Estudos',
-      summary:
-        'Organiza trilhas de aprendizado, categorias, prazos e tarefas recorrentes sobre um backend em Go e GraphQL.',
-      screenshots: [
-        {
-          src: '/media/screenshots/mindbox/01-roadmaps-overview.jpg',
-          title: 'Visão Geral de Trilhas',
-          caption: 'Painel pesquisável listando todas as trilhas de estudo ativas.',
-        },
-        {
-          src: '/media/screenshots/mindbox/02-recurring-tasks.jpg',
-          title: 'Rastreador de Tarefas Recorrentes',
-          caption:
-            'Barra de progresso por categoria com filtros de Todas, Pendentes, Diárias e Expiradas.',
-        },
-        {
-          src: '/media/screenshots/mindbox/03-roadmap-categories.jpg',
-          title: 'Categorias & Prazos',
-          caption:
-            'Categorias de estudo estruturadas com acompanhamento de progresso e contagem regressiva de prazos.',
-        },
-      ],
-      tags: ['Next.js', 'TypeScript', 'Go', 'GraphQL', 'React'],
-      role: 'Engenheiro Full Stack',
-      status: 'Projeto de portfólio',
-      repository: 'https://github.com/J-V-S-C/mindbox-frontend',
-      problem:
-        'Estudos autônomos em vários assuntos se fragmentam rapidamente quando trilhas de longo prazo e rotinas diárias recorrentes ficam em listas separadas.',
-      solution:
-        'Criei um planejador unificado combinando uma API tipada em Go e GraphQL com uma interface em Next.js e Apollo Client para gerenciar trilhas, categorias, prazos e tarefas recorrentes.',
-      features: [
-        {
-          title: 'Trilhas pesquisáveis',
-          description:
-            'Agrupa metas de estudo em múltiplas etapas com visão geral clara e navegação rápida.',
-        },
-        {
-          title: 'Categorias e controle de prazos',
-          description:
-            'Organiza matérias em categorias estruturadas com barras de progresso e contagem regressiva.',
-        },
-        {
-          title: 'Filtros de tarefas recorrentes',
-          description:
-            'Mantém atividades diárias, pendentes e expiradas visíveis junto aos marcos principais.',
-        },
-      ],
-      technical: [
-        {
-          label: 'Frontend',
-          detail: 'Next.js, React, TypeScript, Tailwind CSS e Apollo Client.',
-        },
-        {
-          label: 'Backend & Persistência',
-          detail: 'Servidor Go expondo API GraphQL tipada sobre banco PostgreSQL.',
-        },
-        {
-          label: 'Fluxo de Trabalho',
-          detail: 'Containerização com Docker e integração contínua via GitHub Actions.',
-        },
-      ],
-      decisions: [
-        'Combinei Go e GraphQL para garantir contratos fortes de schema entre resolvers no servidor e queries no frontend.',
-        'Utilizei Apollo Client no Next.js para cache consistente entre trilhas e filtros de tarefas recorrentes.',
-        'Modelei trilhas, categorias e recorrência de forma relacional no PostgreSQL para agregação previsível de progresso.',
-      ],
-      learning:
-        'Unir um servidor GraphQL tipado em Go ao Apollo Client tornou a evolução de telas relacionais clara e previsível.',
-      featuredVisual: true,
-    },
-    {
       slug: 'nersec-controller',
-      name: 'NERSEC Access Controller',
-      category: 'Backend IoT Distribuído',
+      name: 'Backend de Controle de Acesso (UFSM)',
+      category: 'Serviço Backend em Tempo Real',
       summary:
-        'Servidor multithread em C++17 gerenciando acesso físico RFID criptografado para mais de 100 microcontroladores ESP na UFSM.',
+        'Backend não bloqueante processando eventos de acesso em tempo real para mais de 100 dispositivos com filas, workers, MySQL e Docker.',
       screenshots: [],
       blueprint: 'nersec',
-      tags: ['C++', 'MySQL', 'Docker', 'IoT / MQTT'],
-      role: 'Pesquisador Auxiliar de Backend (UFSM — NERSEC)',
-      status: 'Sistema de pesquisa universitária (Out–Dez 2025)',
+      tags: ['Filas & Workers', 'MySQL', 'Docker', 'C++', 'CI/CD'],
+      role: 'Desenvolvedor Backend (UFSM NERSEC)',
+      status: 'Sistema em produção universitária (Out–Dez 2025)',
       problem:
         'Coordenar controle de acesso RFID em mais de 100 portas universitárias exige transporte criptografado e processamento não bloqueante para que consultas ao banco nunca travem o tráfego MQTT.',
       solution:
-        'Arquitetei um controlador multithread Produtor-Consumidor em C++17 separando a ingestão MQTT 5 + mTLS de prepared statements thread_local no MySQL, com OpenSSL SHA-256, atualizações OTA e ambiente Docker padronizado.',
+        'Arquitetei um controlador multithread Produtor-Consumidor em C++ separando a ingestão MQTT + mTLS de prepared statements seguros por thread no MySQL, com OpenSSL SHA-256, atualizações OTA e ambiente Docker padronizado.',
       features: [
         {
           title: 'Concorrência Produtor-Consumidor',
@@ -1465,7 +1507,7 @@ const contentPt: PortfolioContent = {
       technical: [
         {
           label: 'Servidor Principal',
-          detail: 'Arquitetura multithread Produtor-Consumidor em C++17 suportando 100+ microcontroladores ESP.',
+          detail: 'Arquitetura multithread Produtor-Consumidor em C++ suportando 100+ microcontroladores ESP.',
         },
         {
           label: 'Segurança & Transporte',
@@ -1483,19 +1525,19 @@ const contentPt: PortfolioContent = {
         'Containerizei toda a pilha de pesquisa com Docker, reduzindo o onboarding de novos integrantes de ~30 minutos para ~10 segundos.',
       ],
       learning:
-        'Fronteiras claras de concorrência em C++17—aliadas a um ambiente Docker reprodutível—elevam tanto a estabilidade quanto a produtividade da equipe.',
+        'Fronteiras claras de concorrência em C++, aliadas a um ambiente Docker reprodutível, elevam tanto a estabilidade quanto a produtividade da equipe.',
       featuredVisual: false,
       systemStrip: true,
     },
     {
       slug: 'ctgrana',
       name: 'CtGrana',
-      category: 'App Mobile Offline-First',
+      category: 'App Mobile de Finanças Pessoais',
       summary:
-        'Aplicativo de finanças pessoais construído com React Native, SQLite local (WAL), validação Zod e contabilidade em centavos inteiros.',
+        'Aplicativo offline-first em React Native, TypeScript e SQLite, feito para controle financeiro preciso mesmo sem internet.',
       screenshots: [],
       blueprint: 'ctgrana',
-      tags: ['React Native', 'TypeScript', 'Mobile', 'SQLite'],
+      tags: ['React Native', 'TypeScript', 'SQLite', 'Zod'],
       role: 'Engenheiro Mobile & Arquitetura de Dados',
       status: 'Aplicativo mobile offline-first',
       problem:
@@ -1539,112 +1581,78 @@ const contentPt: PortfolioContent = {
         'Validei todas as entradas financeiras na fronteira com Zod antes de gravar em disco.',
       ],
       learning:
-        'Tipos de dados corretos na fundação—centavos inteiros, WAL e validação estrita—eliminam classes inteiras de bugs financeiros.',
+        'Tipos de dados corretos na fundação, como centavos inteiros, WAL e validação estrita, eliminam classes inteiras de bugs financeiros.',
       featuredVisual: false,
       systemStrip: true,
-    },
-    {
-      slug: 'shopping-system',
-      name: 'Shopping System',
-      category: 'Aplicação Web de E-commerce',
-      summary:
-        'Loja e gestão de estoque com catálogo de produtos, carrinho de compras, fluxo de aprovação de pedidos e administração de categorias.',
-      screenshots: [
-        {
-          src: '/media/screenshots/shopping-system/01-product-catalog.png',
-          title: 'Catálogo de Produtos',
-          caption:
-            'Itens disponíveis com preço, disponibilidade em estoque e ação de adicionar ao carrinho.',
-        },
-        {
-          src: '/media/screenshots/shopping-system/02-shopping-cart.png',
-          title: 'Carrinho de Compras',
-          caption: 'Ajuste de quantidade por item, cálculo de subtotal ao vivo e finalização do pedido.',
-        },
-        {
-          src: '/media/screenshots/shopping-system/03-order-approvals.png',
-          title: 'Fluxo de Status de Pedidos',
-          caption: 'Acompanhamento administrativo entre pedidos pendentes, aprovados e recusados.',
-        },
-        {
-          src: '/media/screenshots/shopping-system/04-category-management.png',
-          title: 'Gestão de Categorias',
-          caption: 'Criação e manutenção de categorias para organização do estoque.',
-        },
-      ],
-      tags: ['JavaScript', 'Node.js', 'MySQL', 'HTML / CSS'],
-      role: 'Desenvolvedor Web Full Stack',
-      status: 'Projeto de fundação',
-      repository: 'https://github.com/J-V-S-C/ShoppingSystem',
-      problem:
-        'Pequenas lojas virtuais precisam de um fluxo direto de vitrine e carrinho para clientes junto a telas claras de aprovação de pedidos e gestão de categorias.',
-      solution:
-        'Construí uma aplicação web responsiva cobrindo catálogo, cálculo de carrinho, acompanhamento administrativo de pedidos e cadastro de categorias com banco MySQL.',
-      features: [
-        {
-          title: 'Catálogo e carrinho',
-          description:
-            'Exibe estoque, preços, atualização de quantidades por item e subtotal em tempo real.',
-        },
-        {
-          title: 'Fluxo de aprovação de pedidos',
-          description:
-            'Permite a administradores acompanhar e atualizar pedidos pendentes, aprovados e recusados.',
-        },
-        {
-          title: 'Gestão de categorias',
-          description:
-            'Oferece criação e organização de categorias para manter o inventário estruturado.',
-        },
-      ],
-      technical: [
-        {
-          label: 'Interface',
-          detail: 'JavaScript, HTML semântico e CSS responsivo.',
-        },
-        {
-          label: 'Dados',
-          detail: 'Banco relacional MySQL para produtos, categorias e status de pedidos.',
-        },
-      ],
-      decisions: [
-        'Implementei as interações da loja e do painel administrativo diretamente em JavaScript, HTML e CSS para consolidar fundamentos web.',
-        'Separei claramente o fluxo de compra do cliente das telas administrativas de aprovação e categorias.',
-      ],
-      learning:
-        'Reforçou fundamentos essenciais de layout web, modelagem relacional e fluxos CRUD completos.',
-      featuredVisual: false,
     },
   ],
   experienceLedger: [
     {
+      period: 'Dez 2026–Atual',
+      organization: 'GP Gestão RH',
+      role: 'Estagiário Full Stack (Foco em IA)',
+      summary: 'Entrega autônoma ponta a ponta de portal B2B multiempresa e ganhos medidos com foco em IA.',
+      highlights: [
+        'Autonomia ponta a ponta no portal B2B e regras de negócio para 3 grupos (200+ unidades, B3)',
+        'Testes 80% mais rápidos (30 min → 6 min; portal ~9 min → 20s) com fluxo assistido por IA e Docker/WSL2',
+        'Eliminei N+1 (99% menos queries, ~10s → 40ms) + deploy seguro contra migrations pendentes',
+        'Projetei arquitetura de failover em nuvem (~US$ 4/mês) e conduzi avaliação de modelos de IA e pesquisa de GEO',
+      ],
+    },
+    {
       period: 'Out–Dez 2025',
-      organization: 'UFSM — NERSEC',
-      role: 'Pesquisador Auxiliar de Backend',
-      summary:
-        'Arquitetei um controlador de acesso multithread em C++17 com MQTT 5 / mTLS para 100+ microcontroladores ESP na universidade e padronizei o ambiente Docker reduzindo o setup de ~30 min para ~10 seg.',
+      organization: 'UFSM (NERSEC)',
+      role: 'Desenvolvedor Backend',
+      summary: 'Backend multi-thread não bloqueante para 100+ dispositivos, Docker e CI no GitHub Actions.',
+      highlights: [
+        'Desenvolvi backend multi-thread com filas FIFO assíncronas para 100+ dispositivos via MQTT/TLS',
+        'Eliminei bloqueios de thread e race conditions com persistência MySQL em prepared statements',
+        'Padronizei Docker multi-stage (30 min → 10 seg) e criei pipelines de CI com testes no GitHub Actions',
+      ],
     },
     {
       period: 'Jan–Mar 2025',
       organization: 'Spray Solutions',
       role: 'Estagiário Full Stack',
-      summary:
-        'Desenvolvi automação de contratos em Python e Firebase reduzindo a geração de ~20 min para ~3 seg por contrato, além de importação em lote Excel → Firebase e manutenção em Flutter.',
+      summary: 'Iteração ágil de produto, foco nas dores do usuário e automação orientada a resultados.',
+      highlights: [
+        'Transformei regras de negócio manuais em automação Python/Firebase: contratos de 20 min → 3 seg',
+        'Automatizei importação em lote de catálogos Excel para o Firebase (<3 seg de latência)',
+        'Iteração contínua de produto em sprints ágeis (Scrum), resolvendo gargalos reais de UI web e mobile',
+      ],
     },
     {
       period: '2026–2029',
       organization: 'FIAP',
       role: 'Bacharelado em Engenharia de Software',
-      summary:
-        'Graduação focada em arquitetura de software, engenharia de requisitos e desafios aplicados com a indústria, como o Simulador Clínico com o Hospital Moinhos de Vento.',
+      summary: 'Arquitetura de software, agilidade, regras de negócio e projetos com IA aplicada.',
+      highlights: [
+        'Foco em arquitetura de software, métodos ágeis e engenharia de requisitos de negócio',
+        'Construí o Simulador Clínico com IA no desafio industrial com o Hospital Moinhos de Vento',
+        'Aplicação prática de product discovery, modelagem de domínio e quality gates em equipe',
+      ],
     },
     {
-      period: '2025',
+      period: '2023–2025',
       organization: 'CTISM / UFSM',
-      role: 'Técnico em Desenvolvimento Web',
-      summary:
-        'Formação técnica em desenvolvimento web, bancos de dados relacionais e entrega de aplicações full stack.',
+      role: 'Técnico Integrado em Informática',
+      summary: 'Desenvolvimento web full stack, redes/protocolos e bancos de dados relacionais.',
+      highlights: [
+        'Base sólida em desenvolvimento web full stack, redes/protocolos e bancos relacionais',
+        'Entrega ponta a ponta de aplicações web e sistemas de dados do requisito ao deploy',
+      ],
     },
+  ],
+  certifications: [
+    {
+      label: 'Challenge FIAP / Hospital Moinhos de Vento',
+      href: '/projects/clinical-simulator',
+    },
+    { label: 'PostgreSQL: comandos DML e DDL' },
+    { label: 'Java & Orientação a Objetos' },
+    { label: 'Redes e Protocolos Web' },
+    { label: 'Scrum: agilidade em projetos' },
+    { label: 'Oracle Cloud Infrastructure (OCI)' },
   ],
 };
 
@@ -1657,6 +1665,40 @@ export function getOrderedProjects(items: Project[]) {
   const strip = items.filter((project) => project.systemStrip);
   const rest = items.filter((project) => !project.featuredVisual && !project.systemStrip);
   return [...visual, ...strip, ...rest];
+}
+
+const TECH_ALIASES: Record<string, string[]> = {
+  'applied ai': ['ai', 'ia', 'ia aplicada', 'gemini', 'google gemini'],
+  'ia aplicada': ['ai', 'ia', 'applied ai', 'gemini', 'google gemini'],
+  ai: ['applied ai', 'ia aplicada', 'ia'],
+  ia: ['applied ai', 'ia aplicada', 'ai'],
+  gemini: ['google gemini'],
+  'google gemini': ['gemini'],
+  graphql: ['rest & graphql'],
+  'rest & graphql': ['graphql'],
+  'github actions': ['ci/cd'],
+  'ci/cd': ['github actions'],
+  'qa & testing': ['qa & testes', 'vitest & pytest'],
+  'qa & testes': ['qa & testing', 'vitest & pytest'],
+  'vitest & pytest': ['qa & testing', 'qa & testes'],
+  aws: ['aws (s3, cloudfront, ec2)'],
+  'aws (s3, cloudfront, ec2)': ['aws'],
+};
+
+function normalizeTech(value: string) {
+  return value.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Projects whose published tags include the given technology.
+ * Shared by every interactive TechTag so the mapping stays in one place.
+ */
+export function projectsUsingTech(items: Project[], tech: string): Project[] {
+  const target = normalizeTech(tech);
+  const aliases = new Set([target, ...(TECH_ALIASES[target] ?? []).map(normalizeTech)]);
+  return items.filter((project) =>
+    project.tags.some((tag) => aliases.has(normalizeTech(tag))),
+  );
 }
 
 // Default EN exports for static metadata, sitemap, static params, and tests

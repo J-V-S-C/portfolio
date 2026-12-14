@@ -1,14 +1,16 @@
 'use client';
 
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { getOrderedProjects, getPortfolioContent } from '@/content/portfolio';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { ScreenshotGallery } from '@/components/projects/ScreenshotGallery';
-import { SystemBlueprint } from '@/components/projects/SystemBlueprint';
+import { BlueprintStage } from '@/components/projects/BlueprintStage';
 
 export function CaseStudyView({ slug }: { slug: string }) {
   const { locale } = useLocale();
+  const reduceMotion = useReducedMotion();
   const content = getPortfolioContent(locale);
   const ordered = getOrderedProjects(content.projects);
   const project = ordered.find((item) => item.slug === slug) ?? ordered[0];
@@ -17,11 +19,11 @@ export function CaseStudyView({ slug }: { slug: string }) {
   const { caseStudy } = content.ui;
 
   return (
-    <main>
-      <article className="mx-auto max-w-editorial px-5 sm:px-8 pt-10 pb-20">
+    <main className="overflow-x-clip">
+      <article className="mx-auto max-w-editorial px-4 sm:px-8 pt-8 sm:pt-10 pb-20 min-w-0">
         {/* Clean Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted">
-          <Link href="/projects" className="hover:text-forest transition-colors">
+          <Link href="/#work" className="hover:text-forest transition-colors">
             {caseStudy.breadcrumbWork}
           </Link>
           <span aria-hidden="true">/</span>
@@ -95,7 +97,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
           </dl>
         </header>
 
-        {/* Ranked Screenshot Gallery OR Light Architectural Blueprint */}
+        {/* Ranked Screenshot Gallery OR 2D Diagram + Interactive 3D Model Stage */}
         <section aria-label="Product visuals" className="my-12">
           {project.screenshots.length > 0 ? (
             <ScreenshotGallery
@@ -103,16 +105,15 @@ export function CaseStudyView({ slug }: { slug: string }) {
               screenshots={project.screenshots}
               prevLabel={caseStudy.prevScreen}
               nextLabel={caseStudy.nextScreen}
+              fullscreenLabel={locale === 'pt' ? 'Tela cheia' : 'Fullscreen'}
             />
           ) : project.blueprint ? (
-            <figure className="m-0 border border-hairline bg-plinth p-3 sm:p-5 rounded-sharp">
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-hairline bg-alabaster rounded-sharp">
-                <SystemBlueprint kind={project.blueprint} />
-              </div>
-              <figcaption className="mt-3 text-sm text-muted">
-                {caseStudy.blueprintCaptionPrefix} {project.name}.
-              </figcaption>
-            </figure>
+            <BlueprintStage
+              kind={project.blueprint}
+              projectName={project.name}
+              caption={`${caseStudy.blueprintCaptionPrefix} ${project.name}.`}
+              locale={locale}
+            />
           ) : null}
         </section>
 
@@ -137,20 +138,24 @@ export function CaseStudyView({ slug }: { slug: string }) {
           <h2 className="font-display text-3xl font-medium text-charcoal">
             {caseStudy.capabilitiesHeading}
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
             {project.features.map((feature, idx) => (
-              <div
+              <motion.div
                 key={feature.title}
-                className="border border-hairline bg-paper p-6 rounded-sharp"
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="border border-hairline bg-paper p-5 sm:p-6 rounded-sharp min-w-0"
               >
-                <span className="font-metric text-xs text-forest">0{idx + 1}</span>
+                <span className="font-metric text-sm text-forest">0{idx + 1}</span>
                 <h3 className="font-display mt-3 text-2xl font-medium text-charcoal">
                   {feature.title}
                 </h3>
                 <p className="mt-2 mb-0 text-sm leading-relaxed text-muted">
                   {feature.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -201,7 +206,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
         {/* Bottom Navigation */}
         <div className="mt-6 flex flex-col gap-5 border-t border-hairline pt-8 sm:flex-row sm:items-center sm:justify-between">
           <Link
-            href="/projects"
+            href="/#work"
             className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-forest transition-colors"
           >
             <ArrowLeft size={15} aria-hidden="true" />

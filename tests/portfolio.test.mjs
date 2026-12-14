@@ -15,10 +15,10 @@ import {
   stackLayers,
 } from '../src/content/portfolio.ts';
 
-test('featured projects, bilingual translations, and all 18 curated screenshots are verified on disk', () => {
+test('featured projects, bilingual translations, and all 11 curated screenshots are verified on disk', () => {
   assert.deepEqual(
     featuredVisualProjects.map((project) => project.slug),
-    ['masterme', 'youcourse', 'clinical-simulator', 'mindbox'],
+    ['masterme', 'commerce-copilot', 'youcourse', 'clinical-simulator'],
   );
   assert.deepEqual(
     backendMobileProjects.map((project) => project.slug),
@@ -32,7 +32,7 @@ test('featured projects, bilingual translations, and all 18 curated screenshots 
     assert.equal(content.projects.length, projects.length);
     assert.equal(content.stackLayers.length, 4);
     assert.equal(content.impactMetrics.length, 3);
-    assert.equal(content.experienceLedger.length, 4);
+    assert.equal(content.experienceLedger.length, 5);
     assert.ok(content.profile.headline && content.profile.lead);
     assert.ok(content.profile.coreStack.length >= 6);
 
@@ -64,8 +64,8 @@ test('featured projects, bilingual translations, and all 18 curated screenshots 
 
     assert.equal(
       totalScreenshots,
-      18,
-      `Expected all 18 curated screenshots for ${locale}, found ${totalScreenshots}`,
+      11,
+      `Expected all 11 curated screenshots for ${locale}, found ${totalScreenshots}`,
     );
 
     for (const layer of content.stackLayers) {
@@ -95,7 +95,8 @@ test('contact links, EN & PT resume PDFs, stack layers, and verified experience 
   assert.equal(existsSync(join(process.cwd(), 'src/app/resume/page.tsx')), false, '/resume route should be removed');
   assert.equal(impactMetrics.length, 3);
   assert.equal(stackLayers.length, 4);
-  assert.equal(experienceLedger.length, 4);
-  assert.equal(experienceLedger[0].role, 'Backend Research Assistant');
-  assert.equal(experienceLedger[1].role, 'Full Stack Intern');
+  assert.equal(experienceLedger.length, 5);
+  assert.equal(experienceLedger[0].role, 'Full Stack Developer Intern (Focused on AI)');
+  assert.equal(experienceLedger[1].role, 'Backend Developer');
+  assert.equal(experienceLedger[2].role, 'Full Stack Developer Intern');
 });

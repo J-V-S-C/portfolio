@@ -45,14 +45,12 @@ try {
 
   const routes = [
     '/',
-    '/projects',
     '/projects/masterme',
+    '/projects/commerce-copilot',
     '/projects/nersec-controller',
     '/projects/youcourse',
     '/projects/clinical-simulator',
-    '/projects/mindbox',
     '/projects/ctgrana',
-    '/projects/shopping-system',
     '/about',
     '/contact',
     '/resume/Joao-Cortabitart-Resume.pdf',

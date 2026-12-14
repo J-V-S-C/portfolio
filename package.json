@@ -8,10 +8,12 @@
     "start": "next start",
     "lint": "next lint",
     "test:smoke": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "verify": "pnpm test:smoke && pnpm build && node scripts/check-routes.mjs"
   },
   "dependencies": {
     "@radix-ui/react-switch": "^1.1.2",
+    "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.5.0",
@@ -19,6 +21,7 @@
     "next": "15.1.11",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-icons": "^5.7.0",
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.187.0"

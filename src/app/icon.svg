@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" fill="#F7F5F0" />
-  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#163A2E" stroke-width="1.5" />
-  <text x="16" y="21" text-anchor="middle" fill="#161614" font-family="Georgia, serif" font-size="14" font-weight="600">JC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect x="0.5" y="0.5" width="31" height="31" rx="2.5" fill="#F6F1E6" stroke="#CDC2AC" stroke-width="1"/>
+  <polygon points="16.0,3.36 17.73,7.47 16.7,9.03 17.67,10.28 16.0,11.36 14.33,10.28 15.3,9.03 14.27,7.47" fill="#C48B1B"/>
+  <polygon points="10.06,5.74 13.25,8.01 12.92,9.41 16.0,11.36 19.08,9.41 18.75,8.01 21.94,5.74 20.05,12.11 11.95,12.11" fill="#141311"/>
+  <polygon points="10.98,13.19 21.02,13.19 21.02,14.6 10.98,14.6" fill="#C48B1B"/>
+  <polygon points="12.71,15.62 19.29,15.62 19.4,18.0 12.6,18.0" fill="#141311"/>
+  <polygon points="12.44,19.02 19.56,19.02 19.83,20.48 12.17,20.48" fill="#141311"/>
+  <polygon points="11.84,21.56 20.16,21.56 20.75,23.02 21.24,23.94 22.32,23.94 22.32,25.88 22.91,25.88 23.78,26.75 23.78,28.64 8.22,28.64 8.22,26.75 9.09,25.88 9.68,25.88 9.68,23.94 10.76,23.94 11.25,23.02" fill="#141311"/>
 </svg>

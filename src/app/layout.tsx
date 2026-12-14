@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import { Header } from '@/components/layout/header/page';
 import { Footer } from '@/components/layout/footer/page';
 import { LocaleProvider } from '@/components/providers/LocaleProvider';
@@ -32,14 +33,57 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: 'João Cortabitart — Full Stack & Backend Software Engineer',
+  title: {
+    default: 'João Cortabitart - Software Engineer',
+    template: '%s | João Cortabitart',
+  },
   description:
-    'Portfolio of João Cortabitart, Full Stack & Backend Software Engineer in Porto Alegre, Brazil. Node.js, TypeScript, React, Next.js, PostgreSQL, Python, Docker, AWS, and Applied AI.',
+    'Full Stack Software Engineer in Brazil building web apps, non-blocking backends, and grounded AI systems with Node.js, TypeScript, React, Next.js, and Docker.',
+  keywords: [
+    'João Cortabitart',
+    'Full Stack Software Engineer',
+    'Backend Developer',
+    'Python',
+    'Node.js',
+    'TypeScript',
+    'React',
+    'Next.js',
+    'PostgreSQL',
+    'UI/UX',
+    'CI/CD',
+    'Docker',
+    'Vitest',
+    'Multi-tenant',
+    'SQL Optimization',
+    'People Analytics',
+    'HR Tech',
+    'LLM Tool Calling',
+    'RAG',
+    'Porto Alegre',
+  ],
+  authors: [{ name: 'João Cortabitart', url: getSiteUrl() }],
+  creator: 'João Cortabitart',
   openGraph: {
-    title: 'João Cortabitart — Full Stack & Backend Software Engineer',
+    title: 'João Cortabitart - Software Engineer',
     description:
-      'Reliable web applications, backend systems, automation, and AI-powered products.',
+      'Full Stack Engineer shipping web apps, non-blocking backends, and grounded AI systems with measurable results.',
+    siteName: 'João Cortabitart',
+    locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: '/media/screenshots/masterme/01-study-workspace.png',
+        width: 1280,
+        height: 800,
+        alt: 'MasterMe workspace built by João Cortabitart',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'João Cortabitart - Software Engineer',
+    description:
+      'Full Stack Engineer shipping web apps, non-blocking backends, and grounded AI systems.',
     images: ['/media/screenshots/masterme/01-study-workspace.png'],
   },
   robots: { index: true, follow: true },
@@ -47,20 +91,57 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const person = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: profile.name,
-    jobTitle: profile.role,
-    email: profile.email,
-    url: getSiteUrl(),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Porto Alegre',
-      addressCountry: 'BR',
+  const siteUrl = getSiteUrl();
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: 'Full Stack Software Engineer',
+      description:
+        'Full Stack Engineer specializing in Node.js, TypeScript, React, Next.js, PostgreSQL, Python, Docker, and grounded Applied AI.',
+      email: profile.email,
+      url: siteUrl,
+      image: `${siteUrl}/media/Joao-Cortabitart.jpg`,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'GP Gestão RH',
+      },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'FIAP' },
+        { '@type': 'CollegeOrUniversity', name: 'UFSM' },
+      ],
+      knowsAbout: [
+        'Python',
+        'Node.js',
+        'TypeScript',
+        'React',
+        'Next.js',
+        'PostgreSQL',
+        'UI/UX',
+        'CI/CD',
+        'Docker',
+        'Vitest',
+        'SQL Optimization',
+        'Multi-tenant Architecture',
+        'LLM Tool Calling & RAG',
+        'System Architecture',
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Porto Alegre',
+        addressRegion: 'RS',
+        addressCountry: 'BR',
+      },
+      sameAs: [profile.github, profile.linkedin],
     },
-    sameAs: [profile.github, profile.linkedin],
-  };
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'João Cortabitart',
+      url: siteUrl,
+    },
+  ];
 
   return (
     <html
@@ -73,12 +154,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             Skip to content
           </a>
           <Header />
-          <div id="main-content">{children}</div>
+          <div id="main-content" tabIndex={-1}>{children}</div>
           <Footer />
         </LocaleProvider>
+        <Analytics />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </body>
     </html>

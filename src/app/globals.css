@@ -3,15 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --surface-canvas: #F7F5F0;
-  --surface-card: #FFFFFF;
-  --surface-plinth: #EFECE4;
-  --border-hairline: #DDD8CE;
-  --border-active: #B8B1A3;
-  --ink-primary: #161614;
-  --ink-secondary: #59564E;
-  --accent-forest: #163A2E;
-  --accent-forest-hover: #0F2A21;
+  --surface-canvas: #F6F1E6;
+  --surface-card: #FDFAF3;
+  --surface-plinth: #E8CC80;
+  --border-hairline: #CDC2AC;
+  --border-active: #84775E;
+  --ink-primary: #141311;
+  --ink-secondary: #524C42;
+  --accent-forest: #141311;
+  --accent-forest-hover: #36322B;
+  --accent-ochre: #9C7422;
+  --radius-sharp: 2px;
 }
 
 * {
@@ -59,17 +61,20 @@ a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent-forest);
+  outline: 2px solid var(--ink-primary);
   outline-offset: 3px;
 }
 
 ::selection {
-  background-color: var(--accent-forest);
-  color: var(--surface-canvas);
+  background-color: var(--surface-plinth);
+  color: var(--ink-primary);
 }
 
+/* Dramatic Serif (High-Contrast) */
 .font-display {
   font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
 .font-metric {
@@ -83,9 +88,9 @@ summary:focus-visible,
   top: 12px;
   left: 16px;
   padding: 10px 16px;
-  background-color: var(--accent-forest);
+  background-color: var(--ink-primary);
   color: var(--surface-canvas);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   border-radius: 2px;
   opacity: 0;
@@ -105,4 +110,14 @@ details summary {
 
 details summary::-webkit-details-marker {
   display: none;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(20, 19, 17, 0.88);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

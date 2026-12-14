@@ -15,11 +15,11 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 h-[72px] border-b border-hairline bg-alabaster">
-      <div className="mx-auto flex h-full max-w-editorial items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-40 h-[68px] sm:h-[72px] border-b border-hairline bg-alabaster">
+      <div className="mx-auto flex h-full max-w-editorial items-center justify-between gap-3 px-4 sm:px-8">
         <Link
           href="/"
-          className="font-display text-[22px] font-medium tracking-[-0.02em] text-charcoal hover:text-forest transition-colors"
+          className="font-display text-[22px] sm:text-[24px] text-charcoal hover:text-ochre transition-colors truncate"
         >
           {content.profile.name}
         </Link>
@@ -28,7 +28,7 @@ export function Header() {
         <div className="hidden md:flex items-center gap-7">
           <nav aria-label="Primary navigation" className="flex items-center gap-7 text-sm">
             <Link
-              href={pathname === '/' ? '#work' : '/projects'}
+              href={pathname === '/' ? '#work' : '/#work'}
               className={`transition-colors ${
                 pathname.startsWith('/projects')
                   ? 'text-forest font-medium'
@@ -70,7 +70,7 @@ export function Header() {
           <div
             role="group"
             aria-label={nav.languageLabel}
-            className="flex items-center gap-1.5 border-l border-hairline pl-5 font-metric text-xs"
+            className="flex items-center gap-1.5 border-l border-hairline pl-5 font-metric text-sm"
           >
             <button
               type="button"
@@ -107,7 +107,7 @@ export function Header() {
           <div
             role="group"
             aria-label={nav.languageLabel}
-            className="flex items-center gap-1 font-metric text-xs"
+            className="flex items-center gap-1 font-metric text-sm"
           >
             <button
               type="button"
@@ -147,7 +147,7 @@ export function Header() {
         <div className="md:hidden border-b border-hairline bg-alabaster px-5 py-5">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-3 text-base">
             <Link
-              href={pathname === '/' ? '#work' : '/projects'}
+              href={pathname === '/' ? '#work' : '/#work'}
               onClick={() => setMobileOpen(false)}
               className="py-1.5 text-charcoal hover:text-forest"
             >

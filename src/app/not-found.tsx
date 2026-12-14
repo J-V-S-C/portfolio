@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <main>
       <section className="mx-auto max-w-editorial px-5 sm:px-8 py-24">
-        <p className="font-metric text-xs text-forest">404</p>
+        <p className="font-metric text-sm text-forest">404</p>
         <h1 className="font-display mt-3 text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.1] text-charcoal">
           {notFound.heading}
         </h1>
